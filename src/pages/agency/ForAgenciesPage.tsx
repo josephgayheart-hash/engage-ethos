@@ -35,26 +35,26 @@ const agencyValueProps = [
     icon: Sparkles,
     title: "Brand Precision at Scale",
     description:
-      "Every institution's voice is unique. Our AI learns each one's personality and generates content that sounds authentically theirs, not generic.",
+      "Keep each partner institution's brand pillars, voice, and guidelines distinct. Give every team a shared foundation for brand-informed decisions.",
   },
   {
     icon: Library,
     title: "Your Playbook, Their Brand",
     description:
-      "Build proven message templates once, deploy across partner institutions with automatic brand adaptation. Keep your best ideas working harder.",
+      "Develop strategic frameworks around each partner's positioning, audiences, and brand pillars. Keep your best thinking organized without flattening what makes each brand different.",
   },
   {
     icon: TrendingUp,
-    title: "Prove Your Value",
+    title: "Keep Strategy Connected",
     description:
-      "Per-institution analytics show exactly how your messaging performs. Walk into every meeting with data that demonstrates ROI.",
+      "Keep brand guidance and strategic context together for each partner institution, so your team can build on a consistent foundation.",
   },
 ];
 
 const agencyBenefits = [
   {
     title: "Faster Turnaround",
-    description: "Generate on-brand drafts in minutes, not hours",
+    description: "Keep brand pillars and guidelines ready for your next strategy brief",
     icon: Clock,
   },
   {
@@ -64,7 +64,7 @@ const agencyBenefits = [
   },
   {
     title: "Consistent Quality",
-    description: "Every message meets brand standards—every time",
+    description: "A shared brand foundation across each partner's strategy work",
     icon: Shield,
   },
   {
@@ -186,7 +186,7 @@ export default function ForAgenciesPage() {
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
                 Switch between partner institutions instantly. Each institution gets 
-                dedicated Content DNA, messaging history, and brand settings.
+                dedicated Content DNA, brand pillars, guidelines, and strategic context.
               </p>
             </div>
 
@@ -206,31 +206,31 @@ export default function ForAgenciesPage() {
               </div>
               <div className="divide-y max-h-[400px] overflow-y-auto">
                 {[
-                  { name: "Lakewood State University", status: "active", messages: 847, dna: true },
-                  { name: "Pacific Ridge University", status: "active", messages: 632, dna: true },
-                  { name: "Summit Valley State", status: "active", messages: 521, dna: true },
-                  { name: "Northfield University", status: "active", messages: 489, dna: true },
-                  { name: "Crestview College", status: "active", messages: 456, dna: true },
-                  { name: "Harbor Point University", status: "active", messages: 423, dna: true },
-                  { name: "Westbrook State University", status: "active", messages: 398, dna: true },
-                  { name: "Pinecrest University", status: "active", messages: 367, dna: true },
-                  { name: "Redstone State University", status: "active", messages: 345, dna: true },
-                  { name: "Clearwater College", status: "active", messages: 334, dna: true },
-                  { name: "Ironwood University", status: "active", messages: 312, dna: true },
-                  { name: "Briarfield State", status: "active", messages: 298, dna: true },
-                  { name: "Mapleton University", status: "active", messages: 287, dna: true },
-                  { name: "Silver Creek College", status: "active", messages: 276, dna: false },
-                  { name: "Ashford University", status: "active", messages: 265, dna: true },
-                  { name: "Cedar Springs State", status: "active", messages: 254, dna: true },
-                  { name: "Willowbrook University", status: "active", messages: 243, dna: true },
-                  { name: "Granite Hills College", status: "active", messages: 232, dna: true },
-                  { name: "Foxfield University", status: "active", messages: 221, dna: false },
-                  { name: "Emerald Coast State", status: "active", messages: 210, dna: true },
-                  { name: "Oakridge University", status: "active", messages: 198, dna: true },
-                  { name: "Stonegate College", status: "active", messages: 187, dna: true },
-                  { name: "Bayview University", status: "active", messages: 176, dna: true },
-                  { name: "Thornhill College", status: "active", messages: 165, dna: false },
-                ].map((client, index) => (
+                  { name: "Lakewood State University", status: "active", dna: true },
+                  { name: "Pacific Ridge University", status: "active", dna: true },
+                  { name: "Summit Valley State", status: "active", dna: true },
+                  { name: "Northfield University", status: "active", dna: true },
+                  { name: "Crestview College", status: "active", dna: true },
+                  { name: "Harbor Point University", status: "active", dna: true },
+                  { name: "Westbrook State University", status: "active", dna: true },
+                  { name: "Pinecrest University", status: "active", dna: true },
+                  { name: "Redstone State University", status: "active", dna: true },
+                  { name: "Clearwater College", status: "active", dna: true },
+                  { name: "Ironwood University", status: "active", dna: true },
+                  { name: "Briarfield State", status: "active", dna: true },
+                  { name: "Mapleton University", status: "active", dna: true },
+                  { name: "Silver Creek College", status: "active", dna: false },
+                  { name: "Ashford University", status: "active", dna: true },
+                  { name: "Cedar Springs State", status: "active", dna: true },
+                  { name: "Willowbrook University", status: "active", dna: true },
+                  { name: "Granite Hills College", status: "active", dna: true },
+                  { name: "Foxfield University", status: "active", dna: false },
+                  { name: "Emerald Coast State", status: "active", dna: true },
+                  { name: "Oakridge University", status: "active", dna: true },
+                  { name: "Stonegate College", status: "active", dna: true },
+                  { name: "Bayview University", status: "active", dna: true },
+                  { name: "Thornhill College", status: "active", dna: false },
+                ].map((client) => (
                   <div 
                     key={client.name}
                     className="px-6 py-4 flex items-center justify-between hover:bg-muted/30 transition-colors cursor-pointer group"
@@ -244,7 +244,7 @@ export default function ForAgenciesPage() {
                           {client.name}
                         </p>
                         <p className="text-sm text-muted-foreground">
-                          {client.messages.toLocaleString()} messages generated
+                          Brand pillars · Brand guidelines · Strategy
                         </p>
                       </div>
                     </div>
@@ -267,7 +267,7 @@ export default function ForAgenciesPage() {
             </Card>
 
             <p className="text-center text-sm text-muted-foreground mt-6">
-              Each client workspace includes Content DNA, message library, templates, and analytics—completely isolated from other clients.
+              Keep each partner's Content DNA, brand pillars, guidelines, and strategic context separate from the rest of your portfolio.
             </p>
           </div>
         </section>
