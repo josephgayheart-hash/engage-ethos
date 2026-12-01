@@ -1,5 +1,8 @@
 # Roadmap
 
+## Outreach-aligned homepage
+- [x] Align the homepage with campus communications leaders, founder story, and self-service signup; verify desktop and mobile.
+
 ## Homepage workflow cleanup
 - [x] Replace dark How It Works boxes with light, readable steps and verify synchronized animation on desktop/mobile and reduced motion.
 

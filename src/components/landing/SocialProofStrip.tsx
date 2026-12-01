@@ -1,37 +1,25 @@
-import { Cpu, Layers, Shield, Sparkles } from 'lucide-react';
+import { Dna, Target, ShieldCheck, Library } from 'lucide-react';
 
-const stats = [
-  { icon: Cpu, value: '8', label: 'AI Models Orchestrated' },
-  { icon: Layers, value: '35+', label: 'Cloud Functions' },
-  { icon: Shield, value: '100%', label: 'Brand-Scored Output' },
-  { icon: Sparkles, value: '10+', label: 'Content Tools' },
+const capabilities = [
+  { icon: Dna, title: 'Your institutional voice', label: 'Ground drafts in your brand DNA' },
+  { icon: Target, title: 'Brand-informed strategy', label: 'Connect the audience and the purpose' },
+  { icon: ShieldCheck, title: 'Human judgment', label: 'Review and refine before you share' },
+  { icon: Library, title: 'A shared foundation', label: 'Keep approved content together' },
 ];
 
 export function SocialProofStrip() {
   return (
-    <section className="py-10 px-4 sm:px-6 lg:px-8 border-y border-border bg-[hsl(51_22%_93%)]">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-center text-xs uppercase tracking-[0.2em] text-muted-foreground mb-8 font-medium">
-          What powers the platform
-        </h2>
-        <ul className="grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8" aria-label="Platform capabilities">
-          {stats.map((stat, i) => {
-            const colors = [
-              'hsl(216 100% 50%)',
-              'hsl(60 4% 30%)',
-              'hsl(216 100% 50%)',
-              'hsl(216 100% 50%)',
-            ];
-            return (
-              <li key={stat.label} className="text-center group list-none">
-                <div className="flex items-center justify-center mb-2">
-                  <stat.icon className="w-4 h-4 mr-2 opacity-80" style={{ color: colors[i] }} />
-                  <p className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">{stat.value}</p>
-                </div>
-                <p className="text-xs text-muted-foreground">{stat.label}</p>
-              </li>
-            );
-          })}
+    <section className="border-y border-border bg-muted/35 px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-5xl">
+        <h2 className="mb-6 text-center text-xs font-semibold uppercase text-muted-foreground">More than another blank AI prompt</h2>
+        <ul className="grid grid-cols-2 gap-6 sm:grid-cols-4" aria-label="Platform capabilities">
+          {capabilities.map(item => (
+            <li key={item.title} className="text-center">
+              <item.icon className="mx-auto mb-3 size-5 text-accent" aria-hidden="true" />
+              <h3 className="text-sm font-semibold text-foreground">{item.title}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.label}</p>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

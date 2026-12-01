@@ -23,7 +23,6 @@ import {
   Layers,
 } from 'lucide-react';
 import campusvoiceLogo from '@/assets/campusvoice-logo-new.png';
-import fieldmarkLogoWhite from '@/assets/fieldmark-logo-white.png';
 import HowItWorksSection from '@/components/landing/HowItWorksSection';
 
 import PricingSignalSection from '@/components/landing/PricingSignalSection';
@@ -54,7 +53,7 @@ const landingPageSchemas = [
     '@type': 'WebSite',
     name: 'CampusVoice.AI',
     url: 'https://www.campusvoice.ai',
-    description: 'Strategic Messaging Intelligence for Brand Teams',
+    description: 'Brand-Informed AI for Campus Communications',
     potentialAction: {
       '@type': 'SearchAction',
       target: 'https://www.campusvoice.ai/search?q={search_term_string}',
@@ -63,7 +62,7 @@ const landingPageSchemas = [
   },
   getSoftwareApplicationSchema(
     'CampusVoice.AI',
-    'AI-powered strategic messaging intelligence platform. Plan, strategize, and execute brand-aligned communications at scale for education, enterprise, nonprofit, and healthcare.',
+    'Brand-informed AI for college and university communications teams. Plan campaigns, create drafts grounded in institutional voice, and manage shared content and approvals.',
     [
       'AI Message Builder',
       'Content DNA Studio',
@@ -116,19 +115,19 @@ const features = [
 const valueProps = [
   {
     title: 'Brand Protection at Scale',
-    description: 'Guard your brand across every department — no extra meetings required.',
+    description: 'Keep your institutional voice consistent across offices, channels, and campus initiatives.',
   },
   {
-    title: 'Subunit Governance',
-    description: 'One institutional profile. Subunits inherit or customize as needed.',
+    title: 'One Campus. Many Voices.',
+    description: 'Give departments their own context without losing the brand foundation you share.',
   },
   {
     title: 'Audience-First Messaging',
-    description: "Start with who you\u2019re reaching. Align to brand pillars automatically.",
+    description: 'Speak to prospective students, faculty, alumni, and your community with purpose.',
   },
   {
     title: 'Journey Planning',
-    description: 'Map multi-week flows with intensity controls and visual timelines.',
+    description: 'Connect individual messages to a coordinated campaign, not another disconnected draft.',
   },
 ];
 
@@ -159,9 +158,9 @@ export default function LandingPage() {
     <div className="min-h-screen bg-background flex flex-col">
       <StickyCtaBar />
       <SEOHead
-        title="CampusVoice.AI - Strategic Messaging Intelligence for Brand Teams"
-        description="Plan, strategize, and execute brand-aligned communications at scale. Research-driven messaging intelligence for education, enterprise, nonprofit, and healthcare."
-        keywords={['brand communications', 'strategic messaging', 'brand messaging AI', 'content governance', 'audience engagement']}
+        title="CampusVoice.AI - Brand-Informed AI for Campus Communications"
+        description="AI for college and university communications teams. Plan campus campaigns, draft in your institutional voice, and keep brand-informed strategy at the center."
+        keywords={['higher education communications', 'college marketing', 'brand-informed AI', 'campus communications', 'content governance']}
         jsonLd={landingPageSchemas}
       />
 
@@ -189,31 +188,30 @@ export default function LandingPage() {
           style={{ background: 'hsl(216 100% 50% / 0.09)' }}
         />
 
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
           <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
             {/* Left: copy */}
             <div className="space-y-6">
               <div className="animate-fade-in">
-                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  <Sparkles className="w-3 h-3 text-[hsl(216_100%_45%)]" />
-                  Strategic Messaging Intelligence
+                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
+                  <Sparkles className="w-3 h-3 text-accent" />
+                  Built for campus communications teams
                 </span>
               </div>
 
               <h1
-                className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] tracking-[-0.03em] leading-[1.05] animate-fade-in"
+                className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] tracking-normal leading-[1.1] animate-fade-in"
                 style={{ animationDelay: '0.1s' }}
               >
-                <span className="text-foreground">AI copywriting that stays</span>{' '}
-                <span className="text-[hsl(216_100%_45%)]">on your brand.</span>
+                <span className="text-foreground">Brand-informed AI for</span>{' '}
+                <span className="text-accent">campus communications.</span>
               </h1>
 
               <p
                 className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed animate-fade-in"
                 style={{ animationDelay: '0.2s' }}
               >
-                Upload your brand voice once. Generate emails, social posts, journeys, and campaigns that sound like{' '}
-                <span className="text-foreground font-semibold">you</span> — across every channel.
+                You’re balancing the next email, brand approvals, and the bigger campus story. CampusVoice grounds AI in your institution’s voice, facts, and strategy—so your team can focus on the work that moves campus forward.
               </p>
 
               <div
@@ -224,14 +222,14 @@ export default function LandingPage() {
                   <Button
                     asChild
                     size="lg"
-                    className="h-12 px-7 rounded-lg bg-[hsl(216_100%_50%)] text-white font-semibold border-0 shadow-[0_10px_30px_-12px_hsl(216_100%_50%_/_0.5)] hover:bg-[hsl(216_100%_45%)] transition-colors"
+                    className="h-12 px-7 rounded-lg bg-accent text-accent-foreground font-semibold border-0 shadow-elevated hover:bg-accent/90 transition-colors"
                   >
-                    <Link to="/try-copywriter">
-                      Try It Free
+                    <Link to="/login?signup=1">
+                      Create Your Account
                       <ArrowRight className="ml-2 h-4 w-4" />
                     </Link>
                   </Button>
-                  <span className="text-muted-foreground text-[10px] mt-1.5 font-medium tracking-wide">Free · No signup</span>
+                  <span className="text-muted-foreground text-[10px] mt-1.5 font-medium tracking-wide">Self-service · No demo needed</span>
                 </div>
                 <div className="flex flex-col">
                   <Button
@@ -240,17 +238,17 @@ export default function LandingPage() {
                     size="lg"
                     className="h-12 px-7 rounded-lg border border-border bg-card text-foreground hover:bg-muted hover:text-foreground"
                   >
-                    <Link to="/login?signup=1">Create Your Account</Link>
+                    <Link to="/try-copywriter">Try It Free</Link>
                   </Button>
                   <span className="text-muted-foreground text-[10px] mt-1.5 font-medium tracking-wide">
-                    Instant access · Free beta
+                    Try a draft · No signup
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
                 <p className="text-muted-foreground text-sm">
-                  For higher-ed, enterprise, nonprofit, and healthcare brand teams.
+                  For community colleges, private colleges, and public universities.
                 </p>
                 <Link to="/login" className="text-muted-foreground text-xs hover:text-foreground transition-colors underline decoration-border underline-offset-4">
                   Already have an account? Sign in
@@ -264,29 +262,29 @@ export default function LandingPage() {
               <div className="relative rounded-xl border border-border bg-card shadow-[var(--shadow-lg)] overflow-hidden">
                 <div className="flex items-center justify-between border-b border-border px-4 py-3">
                   <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    Brand alignment
+                    Your campus context
                   </span>
                   <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
                     <span className="h-1.5 w-1.5 rounded-full bg-[hsl(216_100%_50%)]" />
-                    Live
+                    Connected
                   </span>
                 </div>
                 <div className="divide-y divide-border">
                   {[
-                    { label: 'Voice match', value: 'On brand' },
-                    { label: 'Reading level', value: 'Grade 9' },
-                    { label: 'Channel fit', value: 'Email · Social' },
-                    { label: 'Governance', value: 'PII blocked' },
+                    { label: 'Brand foundation', value: 'Voice & positioning' },
+                    { label: 'Institutional context', value: 'Facts & stories' },
+                    { label: 'Audience', value: 'Students · Alumni · Staff' },
+                    { label: 'Team workflow', value: 'Draft · Review · Share' },
                   ].map((row) => (
-                    <div key={row.label} className="flex items-center justify-between px-4 py-3.5">
+                    <div key={row.label} className="flex items-center justify-between gap-3 px-4 py-3.5">
                       <span className="text-sm text-muted-foreground">{row.label}</span>
-                      <span className="text-sm font-semibold text-foreground">{row.value}</span>
+                      <span className="text-right text-xs sm:text-sm font-semibold text-foreground">{row.value}</span>
                     </div>
                   ))}
                 </div>
                 <div className="border-t border-border bg-muted/50 px-4 py-3">
                   <p className="text-xs leading-relaxed text-muted-foreground">
-                    Every draft is checked against your brand voice, audience, and compliance rules before it ships.
+                    Your team brings the judgment. CampusVoice brings your brand and strategy into the draft.
                   </p>
                 </div>
               </div>
@@ -295,16 +293,13 @@ export default function LandingPage() {
         </div>
       </header>
 
+      <AICredibilitySection />
+
       {/* Hero product proof — static, mobile-fast */}
       <HeroProductProof />
 
       {/* Social Proof Strip */}
       <SocialProofStrip />
-
-      {/* AI Credibility — Position #2 */}
-      <ScrollRevealSection>
-        <AICredibilitySection />
-      </ScrollRevealSection>
 
       {/* How It Works Section */}
       <HowItWorksSection />
@@ -321,10 +316,10 @@ export default function LandingPage() {
                 Product Tour
               </Badge>
               <h2 className="font-display tracking-[-0.02em] text-2xl sm:text-3xl text-foreground mb-3">
-                See it in action.
+                The work on your desk. A more connected workflow.
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                From AI-powered messaging to brand-perfect visuals — explore the tools that make CampusVoice different.
+                Draft the campus email. Plan the next campaign. Keep your institution’s voice and your audience connected through it all.
               </p>
             </div>
           </ScrollRevealSection>
@@ -364,10 +359,10 @@ export default function LandingPage() {
           <ScrollRevealSection>
             <div className="text-center mb-12">
               <h2 className="font-display tracking-[-0.02em] text-2xl sm:text-3xl text-foreground mb-3">
-                <span className="text-[hsl(216_100%_40%)]">Stop Reacting.</span> Start Planning.
+                <span className="text-accent">You know your campus.</span> Give AI that context.
               </h2>
               <p className="text-muted-foreground max-w-2xl mx-auto">
-                Most comms are written on instinct. CampusVoice gives you the playbook to plan and execute with confidence.
+                Your work is more than a first draft. It’s building trust, aligning people, and making change understandable—across a campus with many voices.
               </p>
             </div>
           </ScrollRevealSection>
@@ -467,67 +462,14 @@ export default function LandingPage() {
         <PricingSignalSection />
       </ScrollRevealSection>
 
-      {/* Fieldmark Enterprise Section */}
-      <section className="py-20 sm:py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden" style={{ backgroundColor: '#1a1a2e' }}>
-        {/* Subtle glow accents */}
-        <div className="absolute top-16 right-[10%] w-64 h-64 rounded-full blur-[100px] opacity-30" style={{ backgroundColor: '#0082cb' }} />
-        <div className="absolute bottom-20 left-[8%] w-48 h-48 rounded-full blur-[80px] opacity-20" style={{ backgroundColor: '#0082cb' }} />
-
-        <div className="max-w-4xl mx-auto relative z-10">
-          {/* Fieldmark logo */}
-          <div className="mb-8">
-            <img
-              src={fieldmarkLogoWhite}
-              alt="Fieldmark"
-              className="h-10 sm:h-12 w-auto"
-            />
-          </div>
-
-          <p className="text-sm font-medium uppercase tracking-widest mb-3" style={{ color: '#0082cb' }}>
-            Built for Enterprise. Ready for the Field.
-          </p>
-
-          <h2 className="font-display tracking-[-0.02em] text-3xl sm:text-4xl text-white mb-4 leading-tight">
-            Introducing <span style={{ color: '#0082cb' }}>Fieldmark</span>
-          </h2>
-
-          <p className="text-lg text-white/70 mb-4 max-w-3xl">
-            Brand governance built for manufacturers, franchise networks, and distributed reseller channels.
-          </p>
-
-          <p className="text-white/60 mb-8 max-w-3xl leading-relaxed">
-            Enterprise brands with hundreds of locations face a unique challenge — keeping every franchisee, dealer, and field rep on-brand at scale. Fieldmark brings AI-powered brand compliance directly into the tools your teams already use, with real-time scoring, regional adaptation, and full audit visibility.
-          </p>
-
-          <ul className="space-y-3 mb-10 max-w-2xl">
-            {[
-              "Real-time brand scoring before content publishes",
-              "Regional and cultural adaptation with locked brand core",
-              "Full audit trail — who posted what, when, and at what score",
-              "Embeds natively in Salesforce via Canvas App — zero adoption friction",
-              "Built for 100+ location networks: franchises, dealers, resellers",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2.5 text-white/80 text-sm">
-                <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: '#0082cb' }} />
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
-
-          <Button
-            asChild
-            size="lg"
-            className="rounded-full px-8 font-semibold text-white shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300"
-            style={{ backgroundColor: '#0082cb' }}
-          >
-            <Link to="/for-enterprise">
-              Explore Fieldmark for Enterprise
-              <ArrowRight className="w-4 h-4 ml-2" />
-            </Link>
+      <aside className="border-y border-border bg-muted/30 px-4 py-6 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-5xl flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <p className="text-sm text-muted-foreground">Leading a brand team outside higher education?</p>
+          <Button asChild variant="link" className="h-auto justify-start p-0 text-accent">
+            <Link to="/for-enterprise">Explore Fieldmark for Enterprise <ArrowRight className="size-4" /></Link>
           </Button>
         </div>
-      </section>
-
+      </aside>
 
       {/* Secondary CTA Section - Vibrant Purple */}
       <section className="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-[hsl(51_22%_93%)] border-y border-border">
@@ -537,16 +479,16 @@ export default function LandingPage() {
         
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <h2 className="font-display tracking-[-0.02em] text-2xl sm:text-3xl text-foreground mb-4">
-            Ready to become your institution's <span className="text-[hsl(216_100%_45%)]">digital brand enforcer</span>?
+            Bring your next campus message. <span className="text-accent">Start there.</span>
           </h2>
           <p className="text-muted-foreground mb-8 text-lg">
-            Small teams. Big brand protection. AI that keeps everyone on-brand.
+            Create an account and explore at your own pace. Start with a public-facing email or campaign brief, and leave private student information out.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button 
               asChild
               size="lg"
-              className="h-12 rounded-lg bg-[hsl(216_100%_50%)] text-white hover:bg-[hsl(216_100%_45%)] shadow-[0_10px_30px_-10px_hsl(216_100%_50%_/_0.65)] px-8 font-semibold transition-colors border-0"
+              className="h-12 rounded-lg bg-accent text-accent-foreground hover:bg-accent/90 shadow-elevated px-8 font-semibold transition-colors border-0"
             >
               <Link to="/login?signup=1">
                 Create Your Account
