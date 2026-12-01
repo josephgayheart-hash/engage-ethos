@@ -3,14 +3,14 @@ import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LandingNav } from './LandingNav';
 import campusWorld from '@/assets/campus-communications-art.jpg';
-import industryArt from '@/assets/industry-communications-art.jpg';
-import agencyArt from '@/assets/agency-communications-art.jpg';
+import industryArt from '@/assets/industry-headquarters-art.jpg';
+import agencyArt from '@/assets/agency-office-art.jpg';
 import { RequestDemoDialog } from './RequestDemoDialog';
 
 const audiences = {
   universities: { image: campusWorld, alt: 'Painterly campus illustration of communications colleagues sharing ideas around a table.', ribbon: 'Your campus voice. A smarter first draft.', eyebrow: 'CampusVoice · For Universities', title: 'Brand-informed AI for campus communications.', description: 'The next email. The brand approvals. The bigger campus story. Bring your people, voice, and strategy together—with AI grounded in what makes your institution yours.' },
-  industry: { image: industryArt, alt: 'Painterly illustration of brand and regional marketing colleagues collaborating in a modern corporate courtyard.', ribbon: 'One brand. Every team. Every market.', eyebrow: 'Fieldmark · For Industry', title: 'One brand. Every market. Always on-voice.', description: 'Give regions, affiliates, and local teams the freedom to create—with your brand foundation, voice, and approvals built into the work.' },
-  agencies: { image: agencyArt, alt: 'Painterly illustration of agency strategists reviewing creative layouts in an open-air studio.', ribbon: 'Your strategy. Their distinctive voice.', eyebrow: 'CampusVoice · For Agency Partners', title: 'Many institutions. Every voice distinctly theirs.', description: 'Bring your best strategy to every partner institution. Keep their voices, brand foundations, and team workflows separate—without the context-switching chaos.' },
+  industry: { image: industryArt, alt: 'Painterly illustration of a brand team inside a global headquarters, with a city skyline and glass-walled engineering lab.', ribbon: 'One brand. Every team. Every market.', eyebrow: 'Fieldmark · For Industry', title: 'One brand. Every market. Always on-voice.', description: 'Give regions, affiliates, and local teams the freedom to create—with your brand foundation, voice, and approvals built into the work.' },
+  agencies: { image: agencyArt, alt: 'Painterly illustration of creative strategists collaborating in an urban agency office with moodboards and design worktables.', ribbon: 'Your strategy. Their distinctive voice.', eyebrow: 'CampusVoice · For Agency Partners', title: 'Many institutions. Every voice distinctly theirs.', description: 'Bring your best strategy to every partner institution. Keep their voices, brand foundations, and team workflows separate—without the context-switching chaos.' },
 };
 
 export function CampusHero({ audience = 'universities' }: { audience?: keyof typeof audiences }) {
