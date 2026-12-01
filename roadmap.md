@@ -15,3 +15,5 @@
 - [x] Revise the three-email self-service sequence using Tyler's experience, founding purpose, and PhD/Founder signature.
 - [ ] Import outbound contacts only after enforcing separation from the legacy inbound dashboard card; campaign attribution and a real signup-to-CRM flow remain unverified.
 - [ ] Send only after approval of recipients and final messages; sender is Tyler@CampusVoice.ai, waiting on mailbox connection.
+
+- [ ] Expand outreach list to 100+ with regional publics and a few large universities (research running)
