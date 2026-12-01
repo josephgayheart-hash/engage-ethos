@@ -50,7 +50,7 @@ export function LandingFooter({ variant = 'dark' }: { variant?: 'dark' | 'light'
               className={`h-7 w-auto max-w-[140px] mb-3 ${isDark ? 'brightness-0 invert opacity-90' : 'opacity-70'}`}
             />
             <p className={`text-xs leading-relaxed ${isDark ? 'text-primary-foreground/50' : 'text-muted-foreground'}`}>
-              Research-grounded messaging intelligence for higher education.
+              Research-grounded messaging intelligence.
             </p>
           </div>
 
