@@ -1,5 +1,5 @@
 import { Link } from '@/lib/router-compat';
-import { ArrowLeft, GraduationCap, BookOpen, Brain, BarChart3, Linkedin, ExternalLink, Heart, Target, Shield, Sparkles } from 'lucide-react';
+import { ArrowLeft, GraduationCap, BookOpen, Brain, BarChart3, Linkedin, ExternalLink, Heart, Target, Shield, Sparkles, Route as JourneyIcon, Database, Users, Palette } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { SEOHead } from '@/components/SEOHead';
 import { Badge } from '@/components/ui/badge';
@@ -30,6 +30,11 @@ const values = [
 ];
 
 const expertiseAreas = [
+  { icon: Heart, label: 'Customer Experience (CX)' },
+  { icon: JourneyIcon, label: 'Journey Mapping' },
+  { icon: Database, label: 'Customer Relationship Management (CRM)' },
+  { icon: Palette, label: 'Brand Strategy & Governance' },
+  { icon: Users, label: 'Team Leadership & Communications' },
   { icon: Brain, label: 'Persuasion & Communication Science' },
   { icon: BarChart3, label: 'Psychometric Scale Development' },
   { icon: GraduationCap, label: 'Higher Education Strategy' },
@@ -159,8 +164,11 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <p className="text-foreground/85 text-[15px] leading-relaxed max-w-xl mb-8">
+          <p className="text-foreground/85 text-[15px] leading-relaxed max-w-xl mb-4">
             My career has included over 20 years working in higher education, with nearly 20 years managing teams, brand work, governance, and communications across a large university. I’ve been on the other side of the draft and the approval. CampusVoice grew out of that experience, and out of my doctoral work at the University of Kentucky’s College of Communication &amp; Information.
+          </p>
+          <p className="text-foreground/85 text-[15px] leading-relaxed max-w-xl mb-8">
+            My experience also spans customer experience, journey mapping, and customer relationship management (CRM). These disciplines shape how I think about communications: not as isolated messages, but as connected moments in a relationship. Understanding the journey, the people behind it, and the systems supporting it belongs alongside brand strategy and governance. That perspective informs CampusVoice—a place to bring audience understanding, strategic thinking, and a consistent voice together.
           </p>
 
           {/* Dissertation */}
