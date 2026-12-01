@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { SEOHead } from '@/components/SEOHead';
 import { Badge } from '@/components/ui/badge';
 import campusvoiceLogo from '@/assets/campusvoice-logo-new.png';
-import tylerHeadshot from '@/assets/tyler-headshot.jpeg';
+import tylerPortrait from '@/assets/tyler-founder-portrait.png.asset.json';
 
 const values = [
   {
@@ -136,7 +136,7 @@ export default function AboutPage() {
             {/* Photo */}
             <div className="shrink-0">
               <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-primary/10 overflow-hidden shadow-md">
-                <img src={tylerHeadshot} alt="Tyler Gayheart, PhD" className="w-full h-full object-cover" />
+                <img src={tylerPortrait.url} alt="Tyler Gayheart, PhD" className="w-full h-full object-cover" />
               </div>
             </div>
 
