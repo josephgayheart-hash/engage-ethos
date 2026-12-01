@@ -24,7 +24,6 @@ import {
 } from "lucide-react";
 import { RequestDemoDialog } from "@/components/landing/RequestDemoDialog";
 import { SEOHead } from "@/components/SEOHead";
-import { WaveBackground } from "@/components/WaveBackground";
 import EnterpriseShowcases from "@/components/enterprise/EnterpriseShowcases";
 
 /* ------------------------------------------------------------------ */
@@ -37,35 +36,30 @@ const industries = [
     title: "Franchise & Reseller Networks",
     pain: "Local dealers creating off-brand ads, translating taglines incorrectly, using outdated logos.",
     example: "Automotive, QSR, retail franchises",
-    color: "from-[hsl(var(--cyber-lime))] to-[hsl(82_85%_40%)]",
   },
   {
     icon: Globe,
     title: "Global Enterprises",
     pain: "Regional offices in 40+ countries adapting campaigns without brand guardrails.",
     example: "CPG, tech, manufacturing",
-    color: "from-[hsl(var(--cyber-blue))] to-[hsl(200_100%_40%)]",
   },
   {
     icon: Heart,
     title: "Nonprofits & NGOs",
     pain: "Chapters and affiliates diluting the mission message with inconsistent tone and imagery.",
     example: "United Way, Red Cross, advocacy orgs",
-    color: "from-[hsl(340_75%_55%)] to-[hsl(340_75%_42%)]",
   },
   {
     icon: Building2,
     title: "Healthcare Systems",
     pain: "Individual hospitals and clinics creating inconsistent patient communications.",
     example: "Hospital networks, insurance groups",
-    color: "from-[hsl(var(--accent))] to-[hsl(173_58%_30%)]",
   },
   {
     icon: Landmark,
     title: "Financial Services",
     pain: "Branch offices and advisors going rogue on messaging, risking compliance.",
     example: "Banks, insurance, wealth management",
-    color: "from-[hsl(var(--cyber-purple))] to-[hsl(216_100%_45%)]",
   },
 ];
 
@@ -143,25 +137,25 @@ function BrandDegradationDiagram() {
       label: "HQ Brand Team",
       message: "Empowering communities through sustainable innovation and shared prosperity.",
       score: 100,
-      color: "border-[hsl(var(--status-strong))]",
-      bg: "bg-[hsl(var(--status-strong)_/_0.08)]",
-      scoreBg: "bg-[hsl(var(--status-strong))]",
+      color: "border-status-strong",
+      bg: "bg-status-strong/8",
+      scoreBg: "bg-status-strong text-status-strong-foreground",
     },
     {
       label: "Regional Marketing",
       message: "We help communities grow with innovative, sustainable solutions.",
       score: 72,
-      color: "border-[hsl(var(--status-moderate))]",
-      bg: "bg-[hsl(var(--status-moderate)_/_0.08)]",
-      scoreBg: "bg-[hsl(var(--status-moderate))]",
+      color: "border-status-moderate",
+      bg: "bg-status-moderate/8",
+      scoreBg: "bg-status-moderate text-status-moderate-foreground",
     },
     {
       label: "Local Affiliate",
       message: "Great deals on services near you! Call now for a free quote!!",
       score: 23,
-      color: "border-[hsl(var(--status-attention))]",
-      bg: "bg-[hsl(var(--status-attention)_/_0.08)]",
-      scoreBg: "bg-[hsl(var(--status-attention))]",
+      color: "border-status-attention",
+      bg: "bg-status-attention/8",
+      scoreBg: "bg-status-attention text-status-attention-foreground",
     },
   ];
 
@@ -169,20 +163,20 @@ function BrandDegradationDiagram() {
     <div className="max-w-2xl mx-auto space-y-4">
       {levels.map((level, i) => (
         <div key={level.label}>
-          <div className={`rounded-xl border-2 ${level.color} ${level.bg} p-5 transition-all`}>
+          <div className={`rounded-lg border-2 ${level.color} ${level.bg} p-5 transition-all`}>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-primary-foreground/50">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {level.label}
               </span>
-              <Badge className={`${level.scoreBg} text-white text-xs font-bold`}>
+              <Badge className={`${level.scoreBg} text-xs font-bold`}>
                 {level.score}% on-brand
               </Badge>
             </div>
-            <p className="text-primary-foreground font-medium italic">"{level.message}"</p>
+            <p className="text-foreground font-medium italic">"{level.message}"</p>
           </div>
           {i < levels.length - 1 && (
-            <div className="flex items-center justify-center py-2 text-primary-foreground/40">
-              <AlertTriangle className="h-4 w-4 mr-2 text-[hsl(var(--status-attention)_/_0.6)]" />
+            <div className="flex items-center justify-center py-2 text-muted-foreground">
+              <AlertTriangle className="h-4 w-4 mr-2 text-status-attention/60" />
               <span className="text-xs">Brand drift</span>
               <ChevronRight className="h-4 w-4 ml-1 rotate-90" />
             </div>
@@ -205,22 +199,22 @@ export default function ForEnterprisePage() {
         description="One brand, every market, always on-voice. Control messaging across franchises, affiliates, regions, and chapters with AI-powered brand governance."
       />
 
-      <div className="min-h-screen bg-primary text-primary-foreground">
+      <div className="min-h-screen bg-background text-foreground">
         <CampusHero audience="industry" />
 
         {/* ---- THE PROBLEM ---- */}
-        <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-primary-foreground/[0.03]">
+        <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-muted/40">
           <div className="max-w-4xl mx-auto text-center mb-12">
             <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-4">
               The Brand Degradation Problem
             </h2>
-            <p className="text-primary-foreground/60 text-lg max-w-2xl mx-auto">
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
               Without centralized governance, your carefully crafted brand message
               degrades at every level — like a game of telephone with your reputation at stake.
             </p>
           </div>
           <BrandDegradationDiagram />
-          <p className="text-center mt-8 text-sm text-primary-foreground/40 max-w-lg mx-auto">
+          <p className="text-center mt-8 text-sm text-muted-foreground max-w-lg mx-auto">
             Every layer of delegation introduces drift. By the time your message reaches the local level,
             it's unrecognizable — and your brand pays the price.
           </p>
@@ -233,7 +227,7 @@ export default function ForEnterprisePage() {
               <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-4">
                 How Brand Governance Works
               </h2>
-              <p className="text-primary-foreground/60 text-lg max-w-2xl mx-auto">
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Three steps to ensure every piece of content, in every market, sounds like it came from HQ.
               </p>
             </div>
@@ -242,16 +236,16 @@ export default function ForEnterprisePage() {
               {howItWorks.map((step) => (
                 <div
                   key={step.step}
-                  className="relative p-6 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] hover:bg-primary-foreground/[0.06] transition-colors"
+                  className="relative p-6 rounded-lg border border-border bg-card hover:bg-muted/40 transition-colors"
                 >
-                  <span className="text-5xl font-serif font-bold text-[hsl(var(--cyber-lime)_/_0.15)] absolute top-4 right-5 select-none">
+                  <span className="text-5xl font-serif font-bold text-accent/15 absolute top-4 right-5 select-none">
                     {step.step}
                   </span>
-                  <div className="p-3 rounded-xl bg-[hsl(var(--cyber-lime)_/_0.1)] w-fit mb-4">
-                    <step.icon className="h-6 w-6 text-[hsl(var(--cyber-lime))]" />
+                  <div className="p-3 rounded-lg bg-accent/10 w-fit mb-4">
+                    <step.icon className="h-6 w-6 text-accent" />
                   </div>
                   <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-                  <p className="text-primary-foreground/60 text-sm leading-relaxed">{step.description}</p>
+                  <p className="text-muted-foreground text-sm leading-relaxed">{step.description}</p>
                 </div>
               ))}
             </div>
@@ -259,13 +253,13 @@ export default function ForEnterprisePage() {
         </section>
 
         {/* ---- INDUSTRY USE CASES ---- */}
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-primary-foreground/[0.03]">
+        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/40">
           <div className="max-w-6xl mx-auto">
             <div className="text-center mb-14">
               <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-4">
                 Built for Distributed Brands
               </h2>
-              <p className="text-primary-foreground/60 text-lg max-w-2xl mx-auto">
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Any organization with decentralized teams creating content needs a brand command center.
               </p>
             </div>
@@ -274,30 +268,30 @@ export default function ForEnterprisePage() {
               {industries.map((ind) => (
                 <Card
                   key={ind.title}
-                  className="bg-primary-foreground/[0.04] border-primary-foreground/10 hover:border-[hsl(var(--cyber-lime)_/_0.3)] transition-all group"
+                  className="bg-card border-border hover:border-accent/30 transition-all group"
                 >
                   <CardContent className="p-6">
-                    <div className={`p-3 rounded-xl bg-gradient-to-br ${ind.color} w-fit mb-4 opacity-80 group-hover:opacity-100 transition-opacity`}>
-                      <ind.icon className="h-6 w-6 text-white" />
+                    <div className="p-3 rounded-lg bg-accent/10 w-fit mb-4">
+                      <ind.icon className="h-6 w-6 text-accent" />
                     </div>
-                    <h3 className="text-lg font-semibold text-primary-foreground mb-2">{ind.title}</h3>
-                    <p className="text-sm text-primary-foreground/60 mb-3">{ind.pain}</p>
-                    <span className="text-xs text-primary-foreground/40 italic">{ind.example}</span>
+                    <h3 className="text-lg font-semibold text-foreground mb-2">{ind.title}</h3>
+                    <p className="text-sm text-muted-foreground mb-3">{ind.pain}</p>
+                    <span className="text-xs text-muted-foreground italic">{ind.example}</span>
                   </CardContent>
                 </Card>
               ))}
 
               {/* Extra CTA card */}
-              <Card className="bg-primary-foreground/[0.04] border-primary-foreground/10 border-dashed flex items-center justify-center min-h-[180px]">
+              <Card className="bg-muted/40 border-border border-dashed flex items-center justify-center min-h-[180px]">
                 <CardContent className="p-6 text-center">
-                  <p className="text-primary-foreground/60 text-sm mb-4">
+                  <p className="text-muted-foreground text-sm mb-4">
                     Don't see your industry? We work with any distributed organization.
                   </p>
                   <RequestDemoDialog
                     trigger={
                       <Button
                         size="sm"
-                        className="bg-gradient-to-r from-[hsl(var(--cyber-lime))] to-[hsl(82_85%_45%)] text-primary hover:from-[hsl(82_85%_50%)] hover:to-[hsl(82_85%_40%)] font-bold"
+                        className="font-semibold"
                       >
                         Talk to Us
                         <ArrowRight className="ml-2 h-3.5 w-3.5" />
@@ -320,7 +314,7 @@ export default function ForEnterprisePage() {
               <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-4">
                 Enterprise-Grade Brand Control
               </h2>
-              <p className="text-primary-foreground/60 text-lg max-w-2xl mx-auto">
+              <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
                 Purpose-built features for organizations that can't afford brand inconsistency.
               </p>
             </div>
@@ -329,13 +323,13 @@ export default function ForEnterprisePage() {
               {enterpriseFeatures.map((feat) => (
                 <div
                   key={feat.title}
-                  className="p-6 rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.03] hover:bg-primary-foreground/[0.06] transition-colors"
+                  className="p-6 rounded-lg border border-border bg-card hover:bg-muted/40 transition-colors"
                 >
-                  <div className="p-2.5 rounded-lg bg-[hsl(var(--cyber-purple)_/_0.1)] w-fit mb-3">
-                    <feat.icon className="h-5 w-5 text-[hsl(var(--cyber-purple))]" />
+                  <div className="p-2.5 rounded-lg bg-primary/10 w-fit mb-3">
+                    <feat.icon className="h-5 w-5 text-primary" />
                   </div>
                   <h3 className="font-semibold text-base mb-1.5">{feat.title}</h3>
-                  <p className="text-sm text-primary-foreground/60 leading-relaxed">{feat.description}</p>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{feat.description}</p>
                 </div>
               ))}
             </div>
@@ -343,14 +337,14 @@ export default function ForEnterprisePage() {
         </section>
 
         {/* ---- STATS STRIP ---- */}
-        <section className="py-12 px-4 sm:px-6 lg:px-8 border-y border-primary-foreground/10 bg-primary-foreground/[0.02]">
+        <section className="py-12 px-4 sm:px-6 lg:px-8 border-y border-border bg-muted/40">
           <div className="max-w-4xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-8 text-center">
             {stats.map((s) => (
               <div key={s.label}>
-                <p className="text-2xl sm:text-3xl font-serif font-bold text-[hsl(var(--cyber-lime))]">
+                <p className="text-2xl sm:text-3xl font-serif font-bold text-accent">
                   {s.value}
                 </p>
-                <p className="text-xs text-primary-foreground/50 uppercase tracking-wider mt-1">{s.label}</p>
+                <p className="text-xs text-muted-foreground uppercase tracking-wider mt-1">{s.label}</p>
               </div>
             ))}
           </div>
@@ -362,7 +356,7 @@ export default function ForEnterprisePage() {
             <h2 className="text-3xl sm:text-4xl font-serif font-bold mb-4">
               See It in Action for Your Industry
             </h2>
-            <p className="text-primary-foreground/60 text-lg mb-8 max-w-xl mx-auto">
+            <p className="text-muted-foreground text-lg mb-8 max-w-xl mx-auto">
               Schedule a personalized demo and discover how CampusVoice gives your brand team
               complete control — no matter how distributed your organization.
             </p>
@@ -370,7 +364,7 @@ export default function ForEnterprisePage() {
               <Link to="/try-copywriter">
                 <Button
                   size="lg"
-                  className="bg-gradient-to-r from-[hsl(var(--cyber-lime))] to-[hsl(82_85%_45%)] text-primary hover:from-[hsl(82_85%_50%)] hover:to-[hsl(82_85%_40%)] font-bold rounded-full px-8 text-base"
+                  className="font-semibold px-8 text-base"
                 >
                   See It Write for Your Brand
                   <ArrowRight className="ml-2 h-4 w-4" />
@@ -380,8 +374,8 @@ export default function ForEnterprisePage() {
                 trigger={
                   <Button
                     size="lg"
-                    variant="ghost"
-                    className="text-white hover:bg-white/10 rounded-full px-8 text-base"
+                    variant="outline"
+                    className="px-8 text-base"
                   >
                     Request a Demo
                   </Button>
@@ -390,7 +384,8 @@ export default function ForEnterprisePage() {
               <Link to="/login?signup=1">
                 <Button
                   size="lg"
-                  className="border border-[hsl(var(--cyber-lime)_/_0.4)] bg-transparent text-[hsl(var(--cyber-lime))] hover:bg-[hsl(var(--cyber-lime)_/_0.1)] rounded-full px-8 text-base"
+                  variant="outline"
+                  className="px-8 text-base"
                 >
                   Create Your Account
                 </Button>
@@ -400,7 +395,7 @@ export default function ForEnterprisePage() {
         </section>
 
         {/* Footer */}
-        <LandingFooter variant="dark" />
+        <LandingFooter variant="light" />
       </div>
     </>
   );

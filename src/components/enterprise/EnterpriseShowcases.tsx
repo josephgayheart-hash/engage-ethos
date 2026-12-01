@@ -54,14 +54,14 @@ function useShouldLoop() {
 /* ─── Browser Chrome ─── */
 function BrowserChrome({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl shadow-2xl border border-primary-foreground/10 overflow-hidden bg-primary-foreground/[0.04]">
-      <div className="px-5 py-3 flex items-center gap-3 bg-primary-foreground/[0.06]">
+    <div className="rounded-lg shadow-elevated-lg border border-border overflow-hidden bg-card">
+      <div className="px-5 py-3 flex items-center gap-3 bg-muted/40">
         <div className="flex gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-red-400/60" />
-          <div className="w-3 h-3 rounded-full bg-amber-400/60" />
-          <div className="w-3 h-3 rounded-full bg-green-400/60" />
+          <div className="w-3 h-3 rounded-full bg-status-attention/60" />
+          <div className="w-3 h-3 rounded-full bg-status-moderate/60" />
+          <div className="w-3 h-3 rounded-full bg-status-strong/60" />
         </div>
-        <span className="text-primary-foreground/40 text-xs ml-2">{title}</span>
+        <span className="text-muted-foreground text-xs ml-2">{title}</span>
       </div>
       {children}
     </div>
@@ -103,13 +103,13 @@ function BrandCommandShowcase() {
     <div ref={ref} className={`transition-all duration-1000 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-[hsl(var(--cyber-lime)_/_0.12)] text-[hsl(var(--cyber-lime))]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-accent/12 text-accent">
             <Eye className="w-3.5 h-3.5" /> Brand Command Center
           </div>
-          <h3 className="text-2xl md:text-3xl font-serif font-bold tracking-tight mb-4">
+          <h3 className="text-2xl md:text-3xl font-serif font-bold tracking-normal mb-4">
             See brand health<br />across every region.
           </h3>
-          <p className="text-primary-foreground/60 leading-relaxed mb-6">
+          <p className="text-muted-foreground leading-relaxed mb-6">
             One dashboard shows brand adherence scores for every region, franchise, and affiliate.
             Spot drift before it becomes a crisis — and drill down to the exact content causing issues.
           </p>
@@ -119,8 +119,8 @@ function BrandCommandShowcase() {
               { icon: BarChart3, text: 'Trend analysis shows improving or declining markets' },
               { icon: Shield, text: 'Automated alerts when scores drop below threshold' },
             ].map((f, i) => (
-              <div key={i} className="flex items-center gap-3 text-sm text-primary-foreground/50">
-                <f.icon className="w-4 h-4 flex-shrink-0 text-[hsl(var(--cyber-lime))]" />
+              <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                <f.icon className="w-4 h-4 flex-shrink-0 text-accent" />
                 <span>{f.text}</span>
               </div>
             ))}
@@ -130,24 +130,24 @@ function BrandCommandShowcase() {
         <BrowserChrome title="Brand Governance — Regional Dashboard">
           <div className="p-4 space-y-3">
             {/* Overall score */}
-            <div className={`flex items-center justify-between p-3 rounded-xl border border-primary-foreground/10 bg-primary-foreground/[0.03] transition-all duration-500 ${step >= 1 ? 'opacity-100' : 'opacity-0'}`}>
+            <div className={`flex items-center justify-between p-3 rounded-lg border border-border bg-muted/40 transition-all duration-500 ${step >= 1 ? 'opacity-100' : 'opacity-0'}`}>
               <div>
-                <p className="text-[9px] uppercase tracking-wider font-bold text-primary-foreground/40">Global Brand Score</p>
-                <p className="text-2xl font-serif font-bold text-[hsl(var(--cyber-lime))]">74<span className="text-sm text-primary-foreground/40">/100</span></p>
+                <p className="text-[9px] uppercase tracking-wider font-bold text-muted-foreground">Global Brand Score</p>
+                <p className="text-2xl font-serif font-bold text-accent">74<span className="text-sm text-muted-foreground">/100</span></p>
               </div>
               <div className="text-right">
-                <p className="text-[9px] text-primary-foreground/40">5 regions monitored</p>
-                <p className="text-[9px] text-primary-foreground/40">6,940 assets scored</p>
+                <p className="text-[9px] text-muted-foreground">5 regions monitored</p>
+                <p className="text-[9px] text-muted-foreground">6,940 assets scored</p>
               </div>
             </div>
 
             {/* Regional table */}
-            <div className={`rounded-xl border border-primary-foreground/10 overflow-hidden transition-all duration-500 ${step >= 2 ? 'opacity-100' : 'opacity-0'}`}>
-              <div className="px-3 py-2 border-b border-primary-foreground/10 bg-primary-foreground/[0.03] flex items-center justify-between">
-                <span className="text-[9px] font-bold text-primary-foreground/50 uppercase tracking-wider">Region</span>
+            <div className={`rounded-lg border border-border overflow-hidden transition-all duration-500 ${step >= 2 ? 'opacity-100' : 'opacity-0'}`}>
+              <div className="px-3 py-2 border-b border-border bg-muted/40 flex items-center justify-between">
+                <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Region</span>
                 <div className="flex gap-8">
-                  <span className="text-[9px] font-bold text-primary-foreground/50 uppercase tracking-wider">Score</span>
-                  <span className="text-[9px] font-bold text-primary-foreground/50 uppercase tracking-wider w-12 text-right">Status</span>
+                  <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider">Score</span>
+                  <span className="text-[9px] font-bold text-muted-foreground uppercase tracking-wider w-12 text-right">Status</span>
                 </div>
               </div>
               {regions.map((r, i) => {
@@ -156,12 +156,12 @@ function BrandCommandShowcase() {
                 return (
                   <div
                     key={r.name}
-                    className="px-3 py-2 border-b border-primary-foreground/[0.05] flex items-center justify-between transition-all duration-400"
+                    className="px-3 py-2 border-b border-border flex items-center justify-between transition-all duration-400"
                     style={{ opacity: rowVisible ? 1 : 0, transitionDelay: `${i * 80}ms` }}
                   >
                     <div className="flex items-center gap-2">
                       <div className="w-1.5 h-1.5 rounded-full" style={{ background: scoreColor }} />
-                      <span className="text-[10px] font-medium text-primary-foreground/80">{r.name}</span>
+                      <span className="text-[10px] font-medium text-muted-foreground">{r.name}</span>
                     </div>
                     <div className="flex items-center gap-8">
                       <span className="text-[10px] font-bold" style={{ color: scoreColor }}>{r.score}</span>
@@ -176,10 +176,10 @@ function BrandCommandShowcase() {
 
             {/* Alert bar */}
             {step >= 4 && (
-              <div className="flex items-center gap-2 p-2.5 rounded-lg border border-[hsl(var(--status-attention)_/_0.3)] bg-[hsl(var(--status-attention)_/_0.06)] transition-all duration-500">
-                <Shield className="w-3.5 h-3.5 text-[hsl(var(--status-attention))]" />
-                <span className="text-[9px] text-primary-foreground/60">
-                  <span className="font-bold text-[hsl(var(--status-attention))]">Alert:</span> India Franchise Network dropped below 50 — 3 off-brand campaigns flagged for review
+              <div className="flex items-center gap-2 p-2.5 rounded-lg border border-status-attention/30 bg-status-attention/6 transition-all duration-500">
+                <Shield className="w-3.5 h-3.5 text-status-attention" />
+                <span className="text-[9px] text-muted-foreground">
+                  <span className="font-bold text-status-attention">Alert:</span> India Franchise Network dropped below 50 — 3 off-brand campaigns flagged for review
                 </span>
               </div>
             )}
@@ -233,28 +233,28 @@ function RegionalBuilderShowcase() {
                 <div key={s} className="flex items-center gap-1.5">
                   <div
                     className={`w-5 h-5 rounded-full flex items-center justify-center text-[9px] font-bold transition-all duration-500 ${
-                      step > i + 1 ? 'bg-[hsl(var(--cyber-lime))] text-primary' : step === i + 1 ? 'bg-[hsl(var(--cyber-lime)_/_0.5)] text-primary' : 'text-primary-foreground/40 border border-primary-foreground/20'
+                      step > i + 1 ? 'bg-accent text-accent-foreground' : step === i + 1 ? 'bg-accent/15 text-accent' : 'text-muted-foreground border border-border'
                     }`}
                   >
                     {step > i + 1 ? '✓' : i + 1}
                   </div>
-                  <span className={`text-[9px] font-medium ${step >= i + 1 ? 'text-primary-foreground/80' : 'text-primary-foreground/30'}`}>{s}</span>
-                  {i < 3 && <div className="w-4 h-px bg-primary-foreground/10" />}
+                  <span className={`text-[9px] font-medium ${step >= i + 1 ? 'text-muted-foreground' : 'text-muted-foreground'}`}>{s}</span>
+                  {i < 3 && <div className="w-4 h-px bg-muted/40" />}
                 </div>
               ))}
             </div>
 
             {/* Market selector */}
             <div>
-              <p className="text-[9px] uppercase tracking-wider font-bold text-primary-foreground/40 mb-2">Target Market</p>
+              <p className="text-[9px] uppercase tracking-wider font-bold text-muted-foreground mb-2">Target Market</p>
               <div className="flex flex-wrap gap-1.5">
                 {markets.map((m, i) => (
                   <span
                     key={m}
                     className={`text-[10px] font-medium px-2.5 py-1 rounded-full border transition-all duration-300 ${
                       step >= 1 && i === 0
-                        ? 'border-[hsl(var(--cyber-lime))] text-[hsl(var(--cyber-lime))] bg-[hsl(var(--cyber-lime)_/_0.1)]'
-                        : 'border-primary-foreground/15 text-primary-foreground/40'
+                        ? 'border-accent text-accent bg-accent/10'
+                        : 'border-border text-muted-foreground'
                     }`}
                   >
                     {m}
@@ -265,15 +265,15 @@ function RegionalBuilderShowcase() {
 
             {/* Channel selector */}
             <div>
-              <p className="text-[9px] uppercase tracking-wider font-bold text-primary-foreground/40 mb-2">Channels</p>
+              <p className="text-[9px] uppercase tracking-wider font-bold text-muted-foreground mb-2">Channels</p>
               <div className="flex gap-2">
                 {channels.map((ch, i) => (
                   <div
                     key={ch.label}
                     className={`flex items-center gap-1.5 text-[10px] font-medium px-2.5 py-1.5 rounded-lg border transition-all duration-300 ${
                       step >= 2 && (i === 0 || i === 2)
-                        ? 'border-[hsl(var(--cyber-lime))] text-[hsl(var(--cyber-lime))] bg-[hsl(var(--cyber-lime)_/_0.1)]'
-                        : 'border-primary-foreground/15 text-primary-foreground/40'
+                        ? 'border-accent text-accent bg-accent/10'
+                        : 'border-border text-muted-foreground'
                     }`}
                   >
                     <ch.icon className="w-3 h-3" />
@@ -286,40 +286,40 @@ function RegionalBuilderShowcase() {
             {/* Brand guardrails */}
             {step >= 3 && (
               <div className="flex gap-2 transition-all duration-500">
-                <div className="flex-1 rounded-lg border border-primary-foreground/10 px-3 py-2 bg-primary-foreground/[0.02]">
-                  <p className="text-[9px] uppercase tracking-wider font-bold text-primary-foreground/40 mb-1">Brand DNA</p>
-                  <p className="text-[10px] font-medium text-[hsl(var(--cyber-lime))]">Locked to HQ</p>
+                <div className="flex-1 rounded-lg border border-border px-3 py-2 bg-muted/40">
+                  <p className="text-[9px] uppercase tracking-wider font-bold text-muted-foreground mb-1">Brand DNA</p>
+                  <p className="text-[10px] font-medium text-accent">Locked to HQ</p>
                 </div>
-                <div className="flex-1 rounded-lg border border-primary-foreground/10 px-3 py-2 bg-primary-foreground/[0.02]">
-                  <p className="text-[9px] uppercase tracking-wider font-bold text-primary-foreground/40 mb-1">Language</p>
-                  <p className="text-[10px] font-medium text-primary-foreground/80">German (DE)</p>
+                <div className="flex-1 rounded-lg border border-border px-3 py-2 bg-muted/40">
+                  <p className="text-[9px] uppercase tracking-wider font-bold text-muted-foreground mb-1">Language</p>
+                  <p className="text-[10px] font-medium text-muted-foreground">German (DE)</p>
                 </div>
               </div>
             )}
 
             {/* Generation / result */}
             {step >= 4 && (
-              <div className="rounded-xl border border-primary-foreground/10 p-3 bg-primary-foreground/[0.02] transition-all duration-500">
+              <div className="rounded-lg border border-border p-3 bg-muted/40 transition-all duration-500">
                 {step === 4 ? (
                   <div className="flex items-center justify-center gap-2 py-5">
-                    <div className="w-5 h-5 rounded-full border-2 border-[hsl(var(--cyber-lime))] border-t-transparent animate-spin" />
-                    <span className="text-xs text-primary-foreground/50">Generating with HQ Brand DNA…</span>
+                    <div className="w-5 h-5 rounded-full border-2 border-accent border-t-transparent animate-spin" />
+                    <span className="text-xs text-muted-foreground">Generating with HQ Brand DNA…</span>
                   </div>
                 ) : (
                   <div className="space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold text-primary-foreground/80">Email Draft — Germany</span>
-                      <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[hsl(var(--cyber-lime)_/_0.15)] text-[hsl(var(--cyber-lime))]">Brand Score: 94</span>
+                      <span className="text-[10px] font-bold text-muted-foreground">Email Draft — Germany</span>
+                      <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-accent/15 text-accent">Brand Score: 94</span>
                     </div>
-                    <p className="text-[10px] text-primary-foreground/50 leading-relaxed">
-                      <span className="font-semibold text-primary-foreground/70">Betreff:</span> Präzisionsschutz für Höchstleistung — Jetzt bei Ihrem Partner
+                    <p className="text-[10px] text-muted-foreground leading-relaxed">
+                      <span className="font-semibold text-muted-foreground">Betreff:</span> Präzisionsschutz für Höchstleistung — Jetzt bei Ihrem Partner
                     </p>
-                    <p className="text-[10px] text-primary-foreground/50 leading-relaxed line-clamp-2">
+                    <p className="text-[10px] text-muted-foreground leading-relaxed line-clamp-2">
                       Entdecken Sie unsere neueste Generation von Hochleistungs-Schmierstoffen. Entwickelt mit der gleichen Präzision, die unsere Marke seit Jahrzehnten auszeichnet…
                     </p>
                     <div className="flex items-center gap-2 pt-1">
-                      <span className="text-[9px] px-2 py-0.5 rounded-full border border-primary-foreground/10 text-primary-foreground/40">Social Draft</span>
-                      <span className="text-[9px] px-2 py-0.5 rounded-full border border-[hsl(var(--cyber-purple)_/_0.3)] text-[hsl(var(--cyber-purple))]">Pending Approval</span>
+                      <span className="text-[9px] px-2 py-0.5 rounded-full border border-border text-muted-foreground">Social Draft</span>
+                      <span className="text-[9px] px-2 py-0.5 rounded-full border border-primary/30 text-primary">Pending Approval</span>
                     </div>
                   </div>
                 )}
@@ -329,13 +329,13 @@ function RegionalBuilderShowcase() {
         </BrowserChrome>
 
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-[hsl(var(--cyber-purple)_/_0.12)] text-[hsl(var(--cyber-purple))]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-primary/12 text-primary">
             <Factory className="w-3.5 h-3.5" /> Regional Content Builder
           </div>
-          <h3 className="text-2xl md:text-3xl font-serif font-bold tracking-tight mb-4">
+          <h3 className="text-2xl md:text-3xl font-serif font-bold tracking-normal mb-4">
             Local teams create.<br />HQ brand stays intact.
           </h3>
-          <p className="text-primary-foreground/60 leading-relaxed mb-6">
+          <p className="text-muted-foreground leading-relaxed mb-6">
             Regional affiliates and dealers generate content in their market language — but every word
             is guided by your HQ Brand DNA. No more rogue campaigns or butchered taglines.
           </p>
@@ -345,8 +345,8 @@ function RegionalBuilderShowcase() {
               { icon: Globe, text: 'AI maintains brand voice across any language' },
               { icon: CheckCircle2, text: 'Built-in approval routing to HQ before publish' },
             ].map((f, i) => (
-              <div key={i} className="flex items-center gap-3 text-sm text-primary-foreground/50">
-                <f.icon className="w-4 h-4 flex-shrink-0 text-[hsl(var(--cyber-purple))]" />
+              <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                <f.icon className="w-4 h-4 flex-shrink-0 text-primary" />
                 <span>{f.text}</span>
               </div>
             ))}
@@ -401,13 +401,13 @@ function CampaignGovernanceShowcase() {
     <div ref={ref} className={`transition-all duration-1000 ${visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div>
-          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-[hsl(var(--cyber-blue)_/_0.12)] text-[hsl(var(--cyber-blue))]">
+          <div className="inline-flex items-center gap-2 text-xs font-semibold px-3 py-1 rounded-full mb-4 bg-accent/12 text-accent">
             <Map className="w-3.5 h-3.5" /> Campaign Governance
           </div>
-          <h3 className="text-2xl md:text-3xl font-serif font-bold tracking-tight mb-4">
+          <h3 className="text-2xl md:text-3xl font-serif font-bold tracking-normal mb-4">
             Roll out campaigns<br />across every market.
           </h3>
-          <p className="text-primary-foreground/60 leading-relaxed mb-6">
+          <p className="text-muted-foreground leading-relaxed mb-6">
             Design a campaign once at HQ, then distribute it across every region with localized
             content that stays on-brand. Track rollout progress and brand adherence in real time.
           </p>
@@ -417,8 +417,8 @@ function CampaignGovernanceShowcase() {
               { icon: Target, text: 'Each touchpoint scored against brand standards' },
               { icon: Sparkles, text: 'AI generates localized variants from one campaign brief' },
             ].map((f, i) => (
-              <div key={i} className="flex items-center gap-3 text-sm text-primary-foreground/50">
-                <f.icon className="w-4 h-4 flex-shrink-0 text-[hsl(var(--cyber-blue))]" />
+              <div key={i} className="flex items-center gap-3 text-sm text-muted-foreground">
+                <f.icon className="w-4 h-4 flex-shrink-0 text-accent" />
                 <span>{f.text}</span>
               </div>
             ))}
@@ -430,10 +430,10 @@ function CampaignGovernanceShowcase() {
             {/* Campaign header */}
             <div className={`flex items-center justify-between transition-all duration-500 ${step >= 1 ? 'opacity-100' : 'opacity-0'}`}>
               <div>
-                <p className="text-[10px] font-bold text-primary-foreground/80">Q3 Product Launch Campaign</p>
-                <p className="text-[9px] text-primary-foreground/40">8 weeks · 5 regions · 3 phases</p>
+                <p className="text-[10px] font-bold text-muted-foreground">Q3 Product Launch Campaign</p>
+                <p className="text-[9px] text-muted-foreground">8 weeks · 5 regions · 3 phases</p>
               </div>
-              <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-[hsl(var(--cyber-lime)_/_0.15)] text-[hsl(var(--cyber-lime))]">
+              <span className="text-[9px] font-semibold px-2 py-0.5 rounded-full bg-accent/15 text-accent">
                 Brand Score: 89
               </span>
             </div>
@@ -452,7 +452,7 @@ function CampaignGovernanceShowcase() {
                     }}
                   >
                     <p className="text-[8px] font-bold" style={{ color: phase.color }}>{phase.name}</p>
-                    <p className="text-[7px] text-primary-foreground/40">{phase.weeks}</p>
+                    <p className="text-[7px] text-muted-foreground">{phase.weeks}</p>
                   </div>
                 ))}
               </div>
@@ -460,10 +460,10 @@ function CampaignGovernanceShowcase() {
 
             {/* Touchpoint flow */}
             {step >= 3 && (
-              <div className="rounded-xl border border-primary-foreground/10 overflow-hidden">
-                <div className="px-3 py-1.5 border-b border-primary-foreground/[0.05] bg-primary-foreground/[0.03] flex items-center gap-2">
-                  <GitBranch className="w-3 h-3 text-primary-foreground/40" />
-                  <span className="text-[9px] font-bold text-primary-foreground/50">Touchpoint Flow</span>
+              <div className="rounded-lg border border-border overflow-hidden">
+                <div className="px-3 py-1.5 border-b border-border bg-muted/40 flex items-center gap-2">
+                  <GitBranch className="w-3 h-3 text-muted-foreground" />
+                  <span className="text-[9px] font-bold text-muted-foreground">Touchpoint Flow</span>
                 </div>
                 <div className="px-3 py-2">
                   <div className="flex flex-wrap gap-x-1 gap-y-1.5 items-center">
@@ -484,13 +484,13 @@ function CampaignGovernanceShowcase() {
                           >
                             <div className="flex items-center gap-1">
                               <div className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
-                              <span className="text-[7px] font-bold text-primary-foreground/50">{tp.channel}</span>
+                              <span className="text-[7px] font-bold text-muted-foreground">{tp.channel}</span>
                             </div>
-                            <p className="text-[7px] font-medium text-primary-foreground/70 whitespace-nowrap">{tp.title}</p>
-                            <p className="text-[6px] text-primary-foreground/40">{tp.region}</p>
+                            <p className="text-[7px] font-medium text-muted-foreground whitespace-nowrap">{tp.title}</p>
+                            <p className="text-[6px] text-muted-foreground">{tp.region}</p>
                           </div>
                           {i < touchpoints.length - 1 && (
-                            <ArrowRight className="w-2 h-2 text-primary-foreground/20 flex-shrink-0" />
+                            <ArrowRight className="w-2 h-2 text-muted-foreground flex-shrink-0" />
                           )}
                         </div>
                       );
@@ -509,13 +509,13 @@ function CampaignGovernanceShowcase() {
 /* ── Export main section ── */
 export default function EnterpriseShowcases() {
   return (
-    <section className="py-20 px-4 sm:px-6 lg:px-8">
+    <section className="py-20 px-4 sm:px-6 lg:px-8 bg-muted/30">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-primary-foreground mb-4">
+          <h2 className="text-3xl sm:text-4xl font-serif font-bold text-foreground mb-4">
             See It in Action
           </h2>
-          <p className="text-primary-foreground/60 text-lg max-w-2xl mx-auto">
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
             The same powerful platform, reframed for enterprise brand governance.
           </p>
         </div>
