@@ -153,7 +153,7 @@ export default function AboutPage() {
           </div>
 
           <p className="text-foreground/85 text-[15px] leading-relaxed max-w-xl mb-8">
-            Tyler spent over 15 years working across higher education administration, enrollment marketing, and digital transformation — watching brilliant communicators struggle with tools that were never designed for their world. His doctoral research at the University of Kentucky's College of Communication &amp; Information gave him the framework to do something about it.
+            Tyler spent over 20 years working in higher education, across administration, enrollment marketing, and digital transformation — watching brilliant communicators struggle with tools that were never designed for their world. His doctoral research at the University of Kentucky's College of Communication &amp; Information gave him the framework to do something about it.
           </p>
 
           {/* Dissertation */}
