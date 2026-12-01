@@ -1,6 +1,7 @@
 import { ArrowUpRight, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Link } from '@/lib/router-compat';
+import tylerPortrait from '@/assets/tyler-founder-portrait.png.asset.json';
 
 export default function AICredibilitySection() {
   return (
@@ -16,9 +17,12 @@ export default function AICredibilitySection() {
           </blockquote>
           <p className="pl-5 text-sm leading-relaxed text-muted-foreground">I built this to help elevate and scale strategic, branded communications—not replace the people who understand their campus.</p>
           <div className="flex flex-col justify-between gap-4 pl-5 sm:flex-row sm:items-end">
-            <div className="text-xs leading-relaxed">
-              <p className="font-semibold text-foreground">Tyler Gayheart, PhD</p>
-              <p className="text-muted-foreground">Founder, CampusVoice</p>
+            <div className="flex items-center gap-3 text-xs leading-relaxed">
+              <img src={tylerPortrait.url} alt="Tyler Gayheart" width={48} height={48} loading="lazy" className="size-12 shrink-0 rounded-full border border-border object-cover" />
+              <div>
+                <p className="font-semibold text-foreground">Tyler Gayheart, PhD</p>
+                <p className="text-muted-foreground">Founder, CampusVoice</p>
+              </div>
             </div>
             <Button asChild variant="link" className="h-auto justify-start p-0 text-accent">
               <Link to="/about">Our Story and Approach <ArrowUpRight className="size-4" /></Link>
