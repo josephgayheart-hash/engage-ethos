@@ -9,3 +9,9 @@
 - [ ] Constraint: no large empty white expanses - denser, warmer, more layered surfaces
 - [ ] Constraint: avoid navy + orange pairing entirely (reads as Auburn University)
 - [ ] Each direction must carry a distinctly different palette, not one palette recomposed
+
+## University outreach
+- [x] Find 25 university communications, brand, or marketing leaders with director-or-above titles and verified public contacts.
+- [x] Revise the three-email self-service sequence using Tyler's experience, founding purpose, and PhD/Founder signature.
+- [ ] Import outbound contacts only after enforcing separation from the legacy inbound dashboard card; campaign attribution and a real signup-to-CRM flow remain unverified.
+- [ ] Send only after approval of sender, recipients, and final messages; waiting for sender address and mailbox connection.
