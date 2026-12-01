@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { WaveBackground } from "@/components/WaveBackground";
 import { PostHogAnalyticsPanel } from "@/components/platform/PostHogAnalyticsPanel";
+import { OutreachSlab } from "@/components/platform/OutreachSlab";
 import {
   Activity, Users, Building2, TrendingUp, RefreshCw, AlertTriangle,
   Mail, Shield, FileSignature, Database, Inbox, MessageSquare, ExternalLink, Server, Sparkles,
@@ -269,6 +270,8 @@ export default function PlatformOpsPage() {
             </>
           )}
         </div>
+
+        <OutreachSlab />
 
         {/* Usage Analytics */}
         <Card className="mb-6">
