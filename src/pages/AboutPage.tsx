@@ -84,7 +84,6 @@ export default function AboutPage() {
             <footer className="mt-4 text-sm leading-relaxed text-muted-foreground">
               <span className="block font-semibold text-foreground">Tyler Gayheart, PhD</span>
               <span className="block">Founder, CampusVoice</span>
-              <a href="mailto:Tyler@campusvoice.ai" className="block text-accent hover:underline">Tyler@campusvoice.ai</a>
             </footer>
           </blockquote>
         </section>
@@ -211,14 +210,14 @@ export default function AboutPage() {
         <section className="rounded-xl border bg-primary/5 p-6 sm:p-8 text-center space-y-3">
           <h2 className="text-lg font-semibold text-foreground">Bring the work you care about.</h2>
           <p className="text-muted-foreground text-sm max-w-md mx-auto">
-            Explore at your own pace. If you have questions about your team, your brand, or where AI fits, reach out to me directly. I’d welcome the conversation.
+            Explore at your own pace, or discuss your team’s brand, governance, and AI strategy needs with CampusVoice.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link to="/login?signup=1">
               <Button size="sm" className="rounded-full px-6">Create Your Account</Button>
             </Link>
-            <a href="mailto:Tyler@campusvoice.ai">
-              <Button variant="outline" size="sm" className="rounded-full px-6">Contact Tyler</Button>
+            <a href="mailto:sales@campusvoice.ai">
+              <Button variant="outline" size="sm" className="rounded-full px-6">Contact Sales</Button>
             </a>
           </div>
         </section>

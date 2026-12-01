@@ -14,7 +14,7 @@ export default function PricingSignalSection() {
           {pilotPerks.map(perk => <li key={perk} className="flex items-start gap-2.5 text-sm text-muted-foreground"><CheckCircle2 className="mt-0.5 size-4 shrink-0 text-accent" />{perk}</li>)}
         </ul>
         <Button asChild size="lg" className="rounded-lg bg-accent px-6 font-semibold text-accent-foreground shadow-elevated hover:bg-accent/90"><Link to="/login?signup=1">Create Your Account <ArrowRight className="size-4" /></Link></Button>
-        <p className="mt-4 text-xs text-muted-foreground">Want to go deeper? <a href="mailto:Tyler@campusvoice.ai" className="text-accent underline underline-offset-4">Email Tyler directly.</a></p>
+        <p className="mt-4 text-xs text-muted-foreground">Discuss your team’s needs. <a href="mailto:sales@campusvoice.ai" className="text-accent underline underline-offset-4">Contact Sales</a></p>
         <p className="mt-3 text-xs text-muted-foreground">Flexible usage-based pricing after pilot · Custom enterprise tiers available</p>
       </div>
     </section>

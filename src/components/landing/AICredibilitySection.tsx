@@ -1,5 +1,6 @@
 import { ArrowUpRight, GraduationCap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Link } from '@/lib/router-compat';
 
 export default function AICredibilitySection() {
   return (
@@ -18,10 +19,9 @@ export default function AICredibilitySection() {
             <div className="text-xs leading-relaxed">
               <p className="font-semibold text-foreground">Tyler Gayheart, PhD</p>
               <p className="text-muted-foreground">Founder, CampusVoice</p>
-              <a href="mailto:Tyler@campusvoice.ai" className="text-accent underline-offset-4 hover:underline">Tyler@campusvoice.ai</a>
             </div>
             <Button asChild variant="link" className="h-auto justify-start p-0 text-accent">
-              <a href="mailto:Tyler@campusvoice.ai">Questions? Let’s compare notes <ArrowUpRight className="size-4" /></a>
+              <Link to="/about">Our Story and Approach <ArrowUpRight className="size-4" /></Link>
             </Button>
           </div>
         </div>
