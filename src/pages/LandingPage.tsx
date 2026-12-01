@@ -307,9 +307,7 @@ export default function LandingPage() {
       </ScrollRevealSection>
 
       {/* How It Works Section */}
-      <ScrollRevealSection>
-        <HowItWorksSection />
-      </ScrollRevealSection>
+      <HowItWorksSection />
 
       {/* Product Showcases Section — Top 2 inline + 3 tabbed */}
       <section className="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-background relative overflow-hidden">

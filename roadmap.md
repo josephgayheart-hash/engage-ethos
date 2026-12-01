@@ -1,5 +1,8 @@
 # Roadmap
 
+## Homepage workflow cleanup
+- [x] Replace dark How It Works boxes with light, readable steps and verify synchronized animation on desktop/mobile and reduced motion.
+
 ## Site redesign
 - [ ] Confirm scope + visual direction with user
 - [ ] Reference bar: Stripe / Linear craft level (gradients + depth, obsessive typography, one cohesive language across marketing, docs, and workspace)

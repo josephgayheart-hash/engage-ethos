@@ -576,6 +576,41 @@
   }
 }
 
+/* Workflow timing is driven by this animation, keeping the highlight and progress in sync. */
+.workflow-step {
+  transition: border-color 450ms ease, box-shadow 450ms ease;
+}
+
+.workflow-progress {
+  animation: workflow-progress 5s linear forwards;
+  animation-play-state: paused;
+}
+
+.workflow-progress[data-running="true"] {
+  animation-play-state: running;
+}
+
+.workflow-progress[data-reduced="true"] {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@keyframes workflow-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workflow-step,
+  .workflow-step * {
+    transition: none;
+  }
+  .workflow-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
 @keyframes slide-up {
   from {
     opacity: 0;
