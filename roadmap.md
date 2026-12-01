@@ -17,3 +17,4 @@
 - [ ] Send only after approval of recipients and final messages; sender is Tyler@CampusVoice.ai, waiting on mailbox connection.
 
 - [x] Expand outreach list with regional and large universities (20 added; awaiting approval)
+- [ ] Outreach emails v3 (peer voice) drafted; awaiting approval before loading lemlist
