@@ -2,12 +2,12 @@ import { Link } from '@/lib/router-compat';
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LandingNav } from './LandingNav';
-import campusWorld from '@/assets/campus-communications-world.jpg';
+import campusWorld from '@/assets/campus-communications-art.jpg';
 
 export function CampusHero() {
   return (
     <header className="campus-hero relative isolate border-b border-border">
-      <img src={campusWorld} alt="An imagined connected campus, with communications and marketing colleagues collaborating in a central studio." width={1920} height={1024} fetchPriority="high" className="campus-hero-image absolute inset-0 -z-20 h-full w-full object-cover" />
+      <img src={campusWorld} alt="Painterly campus illustration of four communications colleagues sharing ideas around a table, framed by trees and sculptural college buildings." width={1920} height={1024} fetchPriority="high" className="campus-hero-image absolute inset-0 -z-20 h-full w-full object-cover" />
       <div className="campus-hero-shade absolute inset-0 -z-10" />
       <Link to="/try-copywriter" className="campus-hero-ribbon flex items-center justify-center gap-2 px-4 py-2 text-center text-xs font-medium">
         Your campus voice. A smarter first draft. <ArrowRight className="size-3 shrink-0" />
