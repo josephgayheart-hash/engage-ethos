@@ -14,4 +14,4 @@
 - [x] Find 25 university communications, brand, or marketing leaders with director-or-above titles and verified public contacts.
 - [x] Revise the three-email self-service sequence using Tyler's experience, founding purpose, and PhD/Founder signature.
 - [ ] Import outbound contacts only after enforcing separation from the legacy inbound dashboard card; campaign attribution and a real signup-to-CRM flow remain unverified.
-- [ ] Send only after approval of sender, recipients, and final messages; waiting for sender address and mailbox connection.
+- [ ] Send only after approval of recipients and final messages; sender is Tyler@CampusVoice.ai, waiting on mailbox connection.
