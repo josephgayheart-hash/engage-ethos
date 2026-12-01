@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Lock, Mail, AlertCircle, Loader2, MailCheck, ArrowRight } from 'lucide-react';
 import campusvoiceLogo from '@/assets/campusvoice-logo.png';
+import { getSignupError } from '@/lib/signup-errors';
 
 // Invite expiration time in hours
 const INVITE_EXPIRATION_HOURS = 72;
@@ -177,12 +178,12 @@ export default function LoginPage() {
           password,
           firstName,
           lastName,
-          institutionName: institutionName || undefined,
+          ...(institutionName.trim() ? { institutionName: institutionName.trim() } : {}),
         },
       });
 
       if (fnError) {
-        setError('We could not create your account. Please try again or contact support.');
+        setError(await getSignupError(fnError));
         return;
       }
       if (data?.error) {
@@ -400,12 +401,13 @@ export default function LoginPage() {
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="institutionName" className="text-sm font-medium text-foreground">Organization</Label>
+                  <Label htmlFor="institutionName" className="text-sm font-medium text-foreground">Organization (optional)</Label>
                   <Input
                     id="institutionName"
                     value={institutionName}
                     onChange={(e) => setInstitutionName(e.target.value)}
                     placeholder="Where you work"
+                    maxLength={200}
                     className="h-12 bg-muted/30 border-border/60 focus:bg-background transition-colors"
                   />
                 </div>

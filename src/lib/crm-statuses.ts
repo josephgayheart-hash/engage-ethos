@@ -1,0 +1,1 @@
+export const STATUS_OPTIONS = ['inbound', 'new', 'contacted', 'qualified', 'demo_scheduled', 'closed', 'not_interested'];

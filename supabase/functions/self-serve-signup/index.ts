@@ -1,6 +1,6 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors';
 import { createClient } from 'npm:@supabase/supabase-js@2';
-import { z } from 'npm:zod@3.23.8';
+import { BodySchema } from './schema.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_ROLE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
@@ -11,18 +11,6 @@ const FREE_EMAIL_DOMAINS = new Set([
   'live.com', 'msn.com', 'icloud.com', 'me.com', 'mac.com', 'aol.com',
   'proton.me', 'protonmail.com', 'gmx.com', 'yandex.com', 'mail.com', 'zoho.com',
 ]);
-
-const BodySchema = z.object({
-  email: z.string().email().max(255),
-  password: z.string().min(8).max(128),
-  firstName: z.string().min(1).max(100),
-  lastName: z.string().min(1).max(100),
-  institutionName: z.string().min(1).max(200),
-  title: z.string().max(150).optional().nullable(),
-  department: z.string().max(150).optional().nullable(),
-  phone: z.string().max(40).optional().nullable(),
-  referralSource: z.string().max(60).optional().nullable(),
-});
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {

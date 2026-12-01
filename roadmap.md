@@ -1,5 +1,10 @@
 # Roadmap
 
+## Monitoring findings
+- [x] Verify and fix optional-organization signup and actionable error responses; live signup and duplicate-account error checked.
+- [x] Restore demo-scheduled CRM saves; live constraint checked and lead saved/read back after reload.
+- [x] Support inbound website leads in CRM filters and status editing; captured a test lead, filtered it, and removed test data.
+
 ## Audience page artwork and menu
 - [x] Separate artwork from text and highlight Universities / Industry / Agencies in shared navigation.
 - [x] Extend the artful opening to Industry and Agencies; verified all three pages at desktop, tablet, and phone widths, audience navigation, and demo dialog opening.

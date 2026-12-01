@@ -33,6 +33,7 @@ import { BrandRadarTab } from "@/components/admin/BrandRadarTab";
 import { EmailTemplatesTab } from "@/components/admin/EmailTemplatesTab";
 import { SendEmailDialog } from "@/components/admin/SendEmailDialog";
 import { firecrawlApi } from "@/lib/api/firecrawl";
+import { STATUS_OPTIONS } from "@/lib/crm-statuses";
 
 // ── Types ──────────────────────────────────────────────────────────────────
 
@@ -162,7 +163,6 @@ interface ToolUsageItem {
 
 // ── Constants ──────────────────────────────────────────────────────────────
 
-const STATUS_OPTIONS = ["new", "contacted", "qualified", "demo_scheduled", "closed"];
 const OPPORTUNITY_STAGES = [
   { value: "discovery", label: "Discovery", color: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300" },
   { value: "qualification", label: "Qualification", color: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300" },
@@ -187,6 +187,8 @@ const FROM_EMAILS = [
 ];
 
 const STATUS_COLORS: Record<string, string> = {
+  inbound: "bg-accent/10 text-accent",
+  not_interested: "bg-muted text-muted-foreground",
   new: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",
   contacted: "bg-yellow-100 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-300",
   qualified: "bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-300",

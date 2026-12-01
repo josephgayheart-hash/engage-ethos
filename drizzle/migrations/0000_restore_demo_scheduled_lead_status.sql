@@ -1,0 +1,2 @@
+ALTER TABLE public.sales_prospects DROP CONSTRAINT sales_prospects_status_check;
+ALTER TABLE public.sales_prospects ADD CONSTRAINT sales_prospects_status_check CHECK (status = ANY (ARRAY['inbound','new','contacted','qualified','demo_scheduled','closed','not_interested']));
