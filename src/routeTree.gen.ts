@@ -116,6 +116,7 @@ import { Route as AppSuperadminAdminCompassUsersRouteImport } from './routes/_ap
 import { Route as AppSuperadminAdminCrmRouteImport } from './routes/_app/_superadmin/admin.crm'
 import { Route as AppSuperadminAdminLockerRouteImport } from './routes/_app/_superadmin/admin.locker'
 import { Route as AppSuperadminAdminNdaLinksRouteImport } from './routes/_app/_superadmin/admin.nda-links'
+import { Route as AppSuperadminAdminOutreachRouteImport } from './routes/_app/_superadmin/admin.outreach'
 import { Route as AppSuperadminAdminPanelRouteImport } from './routes/_app/_superadmin/admin.panel'
 import { Route as AppSuperadminAdminProspectOutreachRouteImport } from './routes/_app/_superadmin/admin.prospect-outreach'
 import { Route as AppSuperadminAdminQaRouteImport } from './routes/_app/_superadmin/admin.qa'
@@ -668,6 +669,12 @@ const AppSuperadminAdminNdaLinksRoute =
     path: '/admin/nda-links',
     getParentRoute: () => AppSuperadminRoute,
   } as any)
+const AppSuperadminAdminOutreachRoute =
+  AppSuperadminAdminOutreachRouteImport.update({
+    id: '/admin/outreach',
+    path: '/admin/outreach',
+    getParentRoute: () => AppSuperadminRoute,
+  } as any)
 const AppSuperadminAdminPanelRoute = AppSuperadminAdminPanelRouteImport.update({
   id: '/admin/panel',
   path: '/admin/panel',
@@ -823,6 +830,7 @@ export interface FileRoutesByFullPath {
   '/admin/crm': typeof AppSuperadminAdminCrmRoute
   '/admin/locker': typeof AppSuperadminAdminLockerRoute
   '/admin/nda-links': typeof AppSuperadminAdminNdaLinksRoute
+  '/admin/outreach': typeof AppSuperadminAdminOutreachRoute
   '/admin/panel': typeof AppSuperadminAdminPanelRoute
   '/admin/prospect-outreach': typeof AppSuperadminAdminProspectOutreachRoute
   '/admin/qa': typeof AppSuperadminAdminQaRoute
@@ -937,6 +945,7 @@ export interface FileRoutesByTo {
   '/admin/crm': typeof AppSuperadminAdminCrmRoute
   '/admin/locker': typeof AppSuperadminAdminLockerRoute
   '/admin/nda-links': typeof AppSuperadminAdminNdaLinksRoute
+  '/admin/outreach': typeof AppSuperadminAdminOutreachRoute
   '/admin/panel': typeof AppSuperadminAdminPanelRoute
   '/admin/prospect-outreach': typeof AppSuperadminAdminProspectOutreachRoute
   '/admin/qa': typeof AppSuperadminAdminQaRoute
@@ -1056,6 +1065,7 @@ export interface FileRoutesById {
   '/_app/_superadmin/admin/crm': typeof AppSuperadminAdminCrmRoute
   '/_app/_superadmin/admin/locker': typeof AppSuperadminAdminLockerRoute
   '/_app/_superadmin/admin/nda-links': typeof AppSuperadminAdminNdaLinksRoute
+  '/_app/_superadmin/admin/outreach': typeof AppSuperadminAdminOutreachRoute
   '/_app/_superadmin/admin/panel': typeof AppSuperadminAdminPanelRoute
   '/_app/_superadmin/admin/prospect-outreach': typeof AppSuperadminAdminProspectOutreachRoute
   '/_app/_superadmin/admin/qa': typeof AppSuperadminAdminQaRoute
@@ -1172,6 +1182,7 @@ export interface FileRouteTypes {
     | '/admin/crm'
     | '/admin/locker'
     | '/admin/nda-links'
+    | '/admin/outreach'
     | '/admin/panel'
     | '/admin/prospect-outreach'
     | '/admin/qa'
@@ -1286,6 +1297,7 @@ export interface FileRouteTypes {
     | '/admin/crm'
     | '/admin/locker'
     | '/admin/nda-links'
+    | '/admin/outreach'
     | '/admin/panel'
     | '/admin/prospect-outreach'
     | '/admin/qa'
@@ -1404,6 +1416,7 @@ export interface FileRouteTypes {
     | '/_app/_superadmin/admin/crm'
     | '/_app/_superadmin/admin/locker'
     | '/_app/_superadmin/admin/nda-links'
+    | '/_app/_superadmin/admin/outreach'
     | '/_app/_superadmin/admin/panel'
     | '/_app/_superadmin/admin/prospect-outreach'
     | '/_app/_superadmin/admin/qa'
@@ -2205,6 +2218,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSuperadminAdminNdaLinksRouteImport
       parentRoute: typeof AppSuperadminRoute
     }
+    '/_app/_superadmin/admin/outreach': {
+      id: '/_app/_superadmin/admin/outreach'
+      path: '/admin/outreach'
+      fullPath: '/admin/outreach'
+      preLoaderRoute: typeof AppSuperadminAdminOutreachRouteImport
+      parentRoute: typeof AppSuperadminRoute
+    }
     '/_app/_superadmin/admin/panel': {
       id: '/_app/_superadmin/admin/panel'
       path: '/admin/panel'
@@ -2296,6 +2316,7 @@ interface AppSuperadminRouteChildren {
   AppSuperadminAdminCrmRoute: typeof AppSuperadminAdminCrmRoute
   AppSuperadminAdminLockerRoute: typeof AppSuperadminAdminLockerRoute
   AppSuperadminAdminNdaLinksRoute: typeof AppSuperadminAdminNdaLinksRoute
+  AppSuperadminAdminOutreachRoute: typeof AppSuperadminAdminOutreachRoute
   AppSuperadminAdminPanelRoute: typeof AppSuperadminAdminPanelRoute
   AppSuperadminAdminProspectOutreachRoute: typeof AppSuperadminAdminProspectOutreachRoute
   AppSuperadminAdminQaRoute: typeof AppSuperadminAdminQaRoute
@@ -2313,6 +2334,7 @@ const AppSuperadminRouteChildren: AppSuperadminRouteChildren = {
   AppSuperadminAdminCrmRoute: AppSuperadminAdminCrmRoute,
   AppSuperadminAdminLockerRoute: AppSuperadminAdminLockerRoute,
   AppSuperadminAdminNdaLinksRoute: AppSuperadminAdminNdaLinksRoute,
+  AppSuperadminAdminOutreachRoute: AppSuperadminAdminOutreachRoute,
   AppSuperadminAdminPanelRoute: AppSuperadminAdminPanelRoute,
   AppSuperadminAdminProspectOutreachRoute:
     AppSuperadminAdminProspectOutreachRoute,

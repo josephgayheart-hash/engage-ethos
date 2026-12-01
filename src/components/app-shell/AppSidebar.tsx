@@ -5,6 +5,7 @@ import {
   Sparkles, ImageIcon, Palette, CheckCircle, Settings, Building2, Layers, BarChart3,
   Shield, Contact, LogOut, User, UserPlus, ChevronsUpDown, Search, Dna, Gift, Heart, Cpu, Activity,
   ClipboardList, Swords, Globe2, MapPin, Share2, Compass,
+  Send,
 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useAuth } from "@/contexts/AuthContext";
@@ -79,6 +80,7 @@ const superAdminItems = [
   { title: "Compass", url: "/compass", icon: Compass },
   { title: "Compass Users", url: "/admin/compass-users", icon: UserPlus },
   { title: "CRM", url: "/admin/crm", icon: Contact },
+  { title: "Outreach", url: "/admin/outreach", icon: Send },
   { title: "AI Technology", url: "/admin/ai-technology", icon: Cpu },
 ];
 
