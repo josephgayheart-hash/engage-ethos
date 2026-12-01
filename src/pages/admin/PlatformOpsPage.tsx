@@ -15,6 +15,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { WaveBackground } from "@/components/WaveBackground";
 import { PostHogAnalyticsPanel } from "@/components/platform/PostHogAnalyticsPanel";
 import { OutreachSlab } from "@/components/platform/OutreachSlab";
+import { loadCrmLeadSummary } from "@/lib/crm-leads";
 import {
   Activity, Users, Building2, TrendingUp, RefreshCw, AlertTriangle,
   Mail, Shield, FileSignature, Database, Inbox, MessageSquare, ExternalLink, Server, Sparkles,
@@ -58,8 +59,8 @@ function usePlatformMetrics() {
         supabase.from("tool_usage_events").select("id", { count: "exact", head: true })
           .gte("created_at", since1).neq("tool_name", "page_view")
           .not("user_id", "in", EXCLUDED),
-        supabase.from("sales_prospects").select("id, university_name, contact_name, contact_email, discovered_at, notes", { count: "exact" })
-          .eq("status", "inbound").order("discovered_at", { ascending: false }).limit(5),
+        loadCrmLeadSummary(5).then(result => ({ ...result, error: null as string | null }))
+          .catch(() => ({ rows: [], count: null, error: "Couldn't load CRM leads. Try refreshing." })),
         supabase.from("beta_feedback").select("id, feature_area, rating, feedback_text, created_at, status", { count: "exact" })
           .eq("status", "new").order("created_at", { ascending: false }).limit(5),
         supabase.from("profiles").select("id, first_name, last_name, email, last_login_at, tenant_id")
@@ -78,7 +79,7 @@ function usePlatformMetrics() {
           active30: profilesActive30.count ?? 0,
         },
         events: { recent: eventsRecent.data ?? [], last24h: eventsTotal24h.count ?? 0 },
-        inboundLeads: { rows: inboundLeads.data ?? [], count: inboundLeads.count ?? 0 },
+        inboundLeads,
         betaNew: { rows: betaNew.data ?? [], count: betaNew.count ?? 0 },
         recentLogins: recentLogins.data ?? [],
         securityCount24h: securityEvents24h.count ?? 0,
@@ -265,7 +266,7 @@ export default function PlatformOpsPage() {
               <StatCard icon={TrendingUp} label="Active 30d" value={data.users.active30} sublabel="logged in" />
               <StatCard icon={Activity} label="Tool Runs 24h" value={data.events.last24h} sublabel="excl. internal" />
               <StatCard icon={Inbox} label="New Signups 7d" value={data.users.new30d.filter(u => Date.now() - new Date(u.created_at).getTime() < 7*86400000).length} sublabel="last 7 days" />
-              <StatCard icon={Mail} label="Inbound Leads" value={data.inboundLeads.count} sublabel="form fills to follow up" accent="accent" />
+              <StatCard icon={Mail} label="CRM Leads" value={data.inboundLeads.count ?? "—"} sublabel={data.inboundLeads.error ? "couldn't load leads" : "all CRM statuses"} accent="accent" />
               <StatCard icon={AlertTriangle} label="Security Events 24h" value={data.securityCount24h} sublabel="warn / error" />
             </>
           )}
@@ -390,12 +391,14 @@ export default function PlatformOpsPage() {
         <div className="grid lg:grid-cols-3 gap-6 mb-6">
           <Card>
             <CardHeader className="pb-2 flex-row justify-between items-center">
-              <CardTitle className="text-base flex items-center gap-2"><Inbox className="w-4 h-4" /> Inbound Leads</CardTitle>
+              <CardTitle className="text-base flex items-center gap-2"><Inbox className="w-4 h-4" /> Recent CRM Leads</CardTitle>
               <Button variant="ghost" size="sm" asChild className="h-7 text-xs"><Link to="/admin/crm">All <ExternalLink className="w-3 h-3 ml-1" /></Link></Button>
             </CardHeader>
             <CardContent className="space-y-2">
-              {isLoading ? <Skeleton className="h-32" /> : data?.inboundLeads.rows.length === 0 ? (
-                <p className="text-xs text-muted-foreground">No inbound leads yet.</p>
+              {isLoading ? <Skeleton className="h-32" /> : data?.inboundLeads.error ? (
+                <p className="text-xs text-destructive">{data.inboundLeads.error}</p>
+              ) : data?.inboundLeads.rows.length === 0 ? (
+                <p className="text-xs text-muted-foreground">No CRM leads yet.</p>
               ) : data?.inboundLeads.rows.map((r) => (
                 <div key={r.id} className="text-sm border-b last:border-0 pb-2 last:pb-0">
                   <p className="font-medium truncate">{r.contact_name || r.contact_email}</p>

@@ -6,16 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Inbox, UserPlus, ArrowRight } from 'lucide-react';
-
-interface Lead {
-  id: string;
-  university_name: string | null;
-  contact_name: string | null;
-  contact_email: string | null;
-  contact_title: string | null;
-  status: string | null;
-  discovered_at: string;
-}
+import { loadCrmLeadSummary } from '@/lib/crm-leads';
 
 interface Account {
   id: string;
@@ -43,15 +34,7 @@ const timeAgo = (iso: string) => {
 function useNewLeads() {
   return useQuery({
     queryKey: ['admin-new-leads'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('sales_prospects')
-        .select('id, university_name, contact_name, contact_email, contact_title, status, discovered_at')
-        .order('discovered_at', { ascending: false })
-        .limit(8);
-      if (error) throw error;
-      return (data ?? []) as unknown as Lead[];
-    },
+    queryFn: () => loadCrmLeadSummary(8),
   });
 }
 
@@ -79,10 +62,9 @@ const Rows = ({ count }: { count: number }) => (
 );
 
 export function NewLeadsAndAccountsCard() {
-  const { data: leads, isLoading: leadsLoading } = useNewLeads();
+  const { data: leadSummary, isLoading: leadsLoading, error: leadsError } = useNewLeads();
+  const leads = leadSummary?.rows;
   const { data: accounts, isLoading: accountsLoading } = useNewAccounts();
-
-  const inboundCount = (leads ?? []).filter((l) => l.status === 'inbound').length;
 
   return (
     <div className="grid md:grid-cols-2 gap-4">
@@ -92,20 +74,22 @@ export function NewLeadsAndAccountsCard() {
             <div>
               <CardTitle className="text-base flex items-center gap-2">
                 <Inbox className="w-4 h-4 text-primary" />
-                Inbound Leads
+                CRM Leads
               </CardTitle>
               <CardDescription className="text-xs mt-1">
-                Every request and question lands here instantly
+                Inquiries and new accounts across all CRM statuses
               </CardDescription>
             </div>
-            {inboundCount > 0 && (
-              <Badge className="bg-primary/10 text-primary border-primary/20">{inboundCount} new</Badge>
+            {leadSummary && (
+              <Badge className="bg-primary/10 text-primary border-primary/20">{leadSummary.count} total</Badge>
             )}
           </div>
         </CardHeader>
         <CardContent className="space-y-2">
           {leadsLoading ? (
             <Rows count={4} />
+          ) : leadsError ? (
+            <p className="text-sm text-destructive py-6 text-center">Couldn't load CRM leads. Refresh to try again.</p>
           ) : (leads ?? []).length === 0 ? (
             <p className="text-sm text-muted-foreground py-6 text-center">No leads yet.</p>
           ) : (
@@ -121,10 +105,10 @@ export function NewLeadsAndAccountsCard() {
                   </p>
                 </div>
                 <div className="flex items-center gap-2 shrink-0">
-                  {lead.status === 'inbound' && (
-                    <Badge variant="outline" className="text-[10px] capitalize">inbound</Badge>
+                  {lead.status && (
+                    <Badge variant="outline" className="text-[10px] capitalize">{lead.status.replaceAll('_', ' ')}</Badge>
                   )}
-                  <span className="text-xs text-muted-foreground whitespace-nowrap">{timeAgo(lead.discovered_at)}</span>
+                  <span className="text-xs text-muted-foreground whitespace-nowrap">{lead.discovered_at ? timeAgo(lead.discovered_at) : '—'}</span>
                 </div>
               </div>
             ))

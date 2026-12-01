@@ -97,18 +97,19 @@ export default function OutreachPage() {
 
             <TabsContent value="contacts">
               <Card><CardContent className="p-0">
-                <div className="p-3 border-b"><Input className="h-9 max-w-sm" placeholder="Search name, email, school…" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
+                <div className="p-3 border-b"><Input className="h-9 max-w-sm" placeholder="Search name, email, company…" value={search} onChange={(e) => setSearch(e.target.value)} /></div>
                 {contacts.length === 0 ? <Empty text="No contacts yet. They'll appear here once the campaign is loaded in lemlist." /> : (
                   <Table>
                     <TableHeader><TableRow>
-                      <TableHead>Contact</TableHead><TableHead>Campaign</TableHead><TableHead>Status</TableHead>
+                      <TableHead>Contact</TableHead><TableHead>Company / Institution</TableHead><TableHead>Campaign</TableHead><TableHead>Status</TableHead>
                       <TableHead className="text-right">Emails</TableHead><TableHead className="text-right">Opens</TableHead>
                       <TableHead className="text-right">Clicks</TableHead><TableHead>Last activity</TableHead><TableHead>Account</TableHead>
                     </TableRow></TableHeader>
                     <TableBody>
                       {contacts.map((c) => (
                         <TableRow key={`${c.campaignName}-${c.email}`}>
-                          <TableCell><div className="font-medium">{c.name || c.email}</div><div className="text-xs text-muted-foreground">{c.email}{c.company && ` · ${c.company}`}</div></TableCell>
+                          <TableCell><div className="font-medium">{c.name || c.email}</div><div className="text-xs text-muted-foreground">{c.email}</div></TableCell>
+                          <TableCell className="text-sm min-w-40">{c.company || "—"}</TableCell>
                           <TableCell className="text-sm">{c.campaignName}</TableCell>
                           <TableCell><Badge variant={STATUS_VARIANT[c.status] ?? "outline"}>{STATUS_LABEL[c.status] ?? c.status}</Badge></TableCell>
                           <TableCell className="text-right">{c.sent}</TableCell>
@@ -133,6 +134,7 @@ export default function OutreachPage() {
                         <div className="min-w-0">
                           <Badge variant={STATUS_VARIANT[e.type] ?? "outline"} className="mr-2">{STATUS_LABEL[e.type] ?? e.rawType}</Badge>
                           <span className="font-medium">{e.name || e.email}</span>
+                          {e.company && <span className="text-muted-foreground"> · {e.company}</span>}
                           <span className="text-muted-foreground"> · {e.campaignName}{e.step && ` · email ${e.step}`}</span>
                           {e.link && <div className="text-xs text-muted-foreground truncate">Clicked: {e.link}</div>}
                         </div>

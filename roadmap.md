@@ -1,5 +1,9 @@
 # Roadmap
 
+## CRM and Outreach visibility
+- [x] Fix both dashboard lead panels to count all CRM statuses with exact totals; the three similar records are test accounts with distinct emails, left unchanged.
+- [x] Show inquiry/creation dates in CRM and company names in the Outreach table; signed-in verification confirmed 3 CRM leads, saved dates, and companies for 72 lemlist contacts.
+
 ## Monitoring findings
 - [x] Verify and fix optional-organization signup and actionable error responses; live signup and duplicate-account error checked.
 - [x] Restore demo-scheduled CRM saves; live constraint checked and lead saved/read back after reload.

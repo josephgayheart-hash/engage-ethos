@@ -207,7 +207,7 @@ export default function CRMPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
   const [appStatusFilter, setAppStatusFilter] = useState("all");
-  const [sortField, setSortField] = useState<"contact_name" | "university_name" | "updated_at" | "last_contacted">("updated_at");
+  const [sortField, setSortField] = useState<"contact_name" | "university_name" | "updated_at" | "discovered_at" | "last_contacted">("updated_at");
   const [sortDir, setSortDir] = useState<"asc" | "desc">("desc");
 
   // App signups cross-ref
@@ -1234,6 +1234,7 @@ export default function CRMPage() {
               <TableHead className="cursor-pointer select-none" onClick={() => toggleSort("university_name")}><div className="flex items-center gap-1">Account Name <ArrowUpDown className="h-3 w-3" /></div></TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Status</TableHead>
+              <TableHead className="cursor-pointer select-none" onClick={() => toggleSort("discovered_at")}><div className="flex items-center gap-1">Inquired / Created <ArrowUpDown className="h-3 w-3" /></div></TableHead>
               <TableHead>Emails</TableHead>
               <TableHead className="cursor-pointer select-none" onClick={() => toggleSort("last_contacted")}><div className="flex items-center gap-1">Last Contacted <ArrowUpDown className="h-3 w-3" /></div></TableHead>
               <TableHead>App Status</TableHead>
@@ -1242,19 +1243,20 @@ export default function CRMPage() {
           </TableHeader>
           <TableBody>
             {loading ? (
-              <TableRow><TableCell colSpan={8} className="text-center py-10 text-muted-foreground">Loading...</TableCell></TableRow>
+              <TableRow><TableCell colSpan={9} className="text-center py-10 text-muted-foreground">Loading...</TableCell></TableRow>
             ) : filtered.length === 0 ? (
-              <TableRow><TableCell colSpan={8} className="text-center py-10 text-muted-foreground">No contacts found</TableCell></TableRow>
+              <TableRow><TableCell colSpan={9} className="text-center py-10 text-muted-foreground">No contacts found</TableCell></TableRow>
             ) : filtered.map((p) => {
               const ec = getTotalEmailCount(p.id, p.contact_email);
+              const duplicateInfo = getDuplicateInfo(p.contact_email);
               return (
                 <TableRow key={p.id} className={`cursor-pointer transition-colors ${selectedId === p.id ? "bg-accent" : ""}`} onClick={() => setSelectedId(p.id)}>
                   <TableCell>
                     <div>
                       <div className="flex items-center gap-1.5">
                         <span className="font-medium text-foreground">{p.contact_name || "—"}</span>
-                        {getDuplicateInfo(p.contact_email) && (
-                          <span title={`Duplicate: ${getDuplicateInfo(p.contact_email)!.join(", ")}`}>
+                        {duplicateInfo && (
+                          <span title={`Duplicate: ${duplicateInfo.join(", ")}`}>
                             <AlertTriangle className="h-3.5 w-3.5 text-amber-500" />
                           </span>
                         )}
@@ -1274,6 +1276,7 @@ export default function CRMPage() {
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">{p.contact_email || "—"}</TableCell>
                   <TableCell><span className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium capitalize ${STATUS_COLORS[p.status || "new"]}`}>{(p.status || "new").replace("_", " ")}</span></TableCell>
+                  <TableCell className="text-xs text-muted-foreground whitespace-nowrap" title={p.discovered_at ? format(new Date(p.discovered_at), "PPpp") : undefined}>{p.discovered_at ? format(new Date(p.discovered_at), "MMM d, yyyy · h:mm a") : "—"}</TableCell>
                   <TableCell className="text-sm text-center">{ec.count}</TableCell>
                   <TableCell className="text-xs text-muted-foreground">{ec.lastDate ? format(new Date(ec.lastDate), "MMM d, yyyy") : "—"}</TableCell>
                   <TableCell><AppStatusBadge email={p.contact_email} /></TableCell>
@@ -1345,6 +1348,7 @@ export default function CRMPage() {
                 </div>
 
                 <div className="space-y-3">
+                  <InfoRow icon={Calendar} label="Inquired / Created" value={selected?.discovered_at ? format(new Date(selected.discovered_at), "MMM d, yyyy · h:mm a") : null} editing={false} field="discovered_at" editData={editData} setEditData={setEditData} />
                   <InfoRow icon={User} label="Name" value={selected?.contact_name} editing={editing} field="contact_name" editData={editData} setEditData={setEditData} />
                   
                   {/* Email field with search */}
