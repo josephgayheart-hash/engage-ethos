@@ -587,30 +587,23 @@
   --muted-foreground: 205 8% 34%;
   --card: 200 20% 99%;
   --border: 205 12% 82%;
-  height: clamp(520px, calc(100svh - 48px), 760px);
-  display: flex;
-  flex-direction: column;
   background: var(--hero-ground);
   color: var(--hero-ink);
 }
-.campus-hero-image { object-position: center 43%; }
-.campus-hero-shade {
-  background: linear-gradient(to bottom, transparent 35%, color-mix(in oklab, var(--hero-ground) 35%, transparent) 54%, var(--hero-ground) 80%);
-}
+.campus-hero-scene { height: 380px; overflow: visible; }
+.campus-hero-image { object-position: center 47%; }
 .campus-hero-ribbon { background: var(--hero-ribbon); color: var(--hero-ribbon-ink); }
 .campus-floating-nav { background: var(--hero-surface); }
-.campus-hero-copy { margin-top: auto; }
+.campus-hero-copy { position: relative; background: var(--hero-ground); padding-top: 26px; }
+@media (min-width: 1600px) { .campus-hero-scene { height: 440px; } }
 @media (max-width: 1023px) {
-  .campus-hero { height: clamp(540px, calc(100svh - 32px), 720px); }
-  .campus-hero-image { height: 76%; object-position: center 42%; }
-  .campus-hero-shade { background: linear-gradient(to bottom, transparent 29%, color-mix(in oklab, var(--hero-ground) 60%, transparent) 45%, var(--hero-ground) 62%); }
-  .campus-hero-copy { max-width: 720px; }
+  .campus-hero-scene { height: 330px; }
+  .campus-hero-image { top: 132px; height: calc(100% - 132px); object-position: center 43%; }
+  .campus-hero-copy { max-width: none; padding-top: 22px; }
 }
 @media (max-width: 439px) {
-  .campus-hero { height: auto; min-height: 600px; }
-  .campus-hero-image { height: 340px; }
-  .campus-hero-copy { padding-top: 205px; }
-  .campus-hero-shade { background: linear-gradient(to bottom, transparent 25%, var(--hero-ground) 56%); }
+  .campus-hero-scene { height: 350px; }
+  .campus-hero-image { object-position: center 43%; }
 }
 
 /* Workflow timing is driven by this animation, keeping the highlight and progress in sync. */

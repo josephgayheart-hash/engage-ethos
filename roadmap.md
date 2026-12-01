@@ -1,5 +1,9 @@
 # Roadmap
 
+## Audience page artwork and menu
+- [x] Separate artwork from text and highlight Universities / Industry / Agencies in shared navigation.
+- [x] Extend the artful opening to Industry and Agencies; verified all three pages at desktop, tablet, and phone widths, audience navigation, and demo dialog opening.
+
 ## Campus image homepage
 - [x] Add a lemlist-inspired floating menu and cinematic campus communications image; verified desktop/tablet/phone rendering, mobile menu, and signup link.
 

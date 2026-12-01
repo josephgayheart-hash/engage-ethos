@@ -4,4 +4,4 @@
 - Homepage workflow uses one responsive step grid and CSS animation completion to advance highlights; pause offscreen, during interaction, and for reduced motion so progress stays synchronized.
 - Normalize the login route's signup search flag to numeric 1; TanStack serializes string "1" with quotes, while the legacy signup view expects the URL value 1.
 
-- Keep the public homepage image, headline, and navigation in CampusHero; use scoped hero tokens so marketing changes do not recolor the workspace.
+- Keep Universities, Industry, and Agencies marketing openings in CampusHero with audience-specific artwork and active navigation; separate the image scene from solid text bands and scope tokens to preserve workspace styling.

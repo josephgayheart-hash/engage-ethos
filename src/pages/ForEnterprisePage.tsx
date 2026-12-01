@@ -1,5 +1,5 @@
 import { Link } from "@/lib/router-compat";
-import { LandingNav } from "@/components/landing/LandingNav";
+import { CampusHero } from "@/components/landing/CampusHero";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -23,10 +23,8 @@ import {
   AlertTriangle,
 } from "lucide-react";
 import { RequestDemoDialog } from "@/components/landing/RequestDemoDialog";
-import fieldmarkLogoWhite from "@/assets/fieldmark-logo-white.png";
 import { SEOHead } from "@/components/SEOHead";
 import { WaveBackground } from "@/components/WaveBackground";
-import GlowOrbs from "@/components/landing/GlowOrbs";
 import EnterpriseShowcases from "@/components/enterprise/EnterpriseShowcases";
 
 /* ------------------------------------------------------------------ */
@@ -208,75 +206,7 @@ export default function ForEnterprisePage() {
       />
 
       <div className="min-h-screen bg-primary text-primary-foreground">
-        {/* Nav */}
-        <LandingNav />
-
-        {/* ---- HERO ---- */}
-        <section className="relative overflow-hidden">
-          <GlowOrbs variant="hero" />
-          <div className="relative z-10 pt-12 pb-20 sm:pt-20 sm:pb-28 px-4 sm:px-6 lg:px-8">
-            <div className="max-w-4xl mx-auto text-center">
-              <img
-                src={fieldmarkLogoWhite}
-                alt="Fieldmark"
-                className="h-12 sm:h-14 w-auto mx-auto mb-8"
-              />
-              <Badge
-                variant="outline"
-                className="mb-6 px-4 py-1.5 text-sm font-medium border-[hsl(var(--cyber-lime)_/_0.4)] text-[hsl(var(--cyber-lime))] bg-[hsl(var(--cyber-lime)_/_0.08)]"
-              >
-                <Globe className="h-3.5 w-3.5 mr-2" />
-                Enterprise Brand Governance
-              </Badge>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight mb-6 leading-[1.1]">
-                One Brand. Every Market.
-                <br />
-                <span className="bg-gradient-to-r from-[hsl(var(--cyber-lime))] to-[hsl(var(--cyber-blue))] bg-clip-text text-transparent">
-                  Always On-Voice.
-                </span>
-              </h1>
-
-              <p className="text-lg sm:text-xl text-primary-foreground/60 mb-10 max-w-2xl mx-auto leading-relaxed">
-                When hundreds of affiliates, resellers, and regional teams create their own content,
-                brand drift isn't a risk — it's a certainty. Take back control with the
-                AI-powered brand command center.
-              </p>
-
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <RequestDemoDialog
-                  trigger={
-                    <Button
-                      size="lg"
-                      className="bg-gradient-to-r from-[hsl(var(--cyber-lime))] to-[hsl(82_85%_45%)] text-primary hover:from-[hsl(82_85%_50%)] hover:to-[hsl(82_85%_40%)] font-bold rounded-full px-8 text-base"
-                    >
-                      Request a Demo
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Button>
-                  }
-                />
-                <a href="#how-it-works">
-                  <Button
-                    size="lg"
-                    className="border border-[hsl(var(--cyber-lime)_/_0.4)] bg-transparent text-[hsl(var(--cyber-lime))] hover:bg-[hsl(var(--cyber-lime)_/_0.1)] rounded-full px-8 text-base"
-                  >
-                    See How It Works
-                  </Button>
-                </a>
-              </div>
-
-              {/* Industry icon strip */}
-              <div className="mt-14 flex flex-wrap items-center justify-center gap-6 text-primary-foreground/30">
-                {industries.map((ind) => (
-                  <div key={ind.title} className="flex items-center gap-2 text-xs uppercase tracking-wider">
-                    <ind.icon className="h-4 w-4" />
-                    <span className="hidden sm:inline">{ind.title.split(" ")[0]}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </section>
+        <CampusHero audience="industry" />
 
         {/* ---- THE PROBLEM ---- */}
         <section className="relative py-20 px-4 sm:px-6 lg:px-8 bg-primary-foreground/[0.03]">

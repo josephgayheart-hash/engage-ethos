@@ -10,17 +10,23 @@ interface LandingNavProps {
   /** "dark" = nav sits on a dark band (default). "light" = nav sits on a light band. */
   tone?: 'dark' | 'light';
   floating?: boolean;
+  activeAudience?: 'universities' | 'industry' | 'agencies';
 }
 
-export function LandingNav({ tone = 'dark', floating = false }: LandingNavProps) {
+export function LandingNav({ tone = 'dark', floating = false, activeAudience }: LandingNavProps) {
   const isLight = tone === 'light';
   const linkClass = isLight
     ? 'text-foreground/70 hover:text-foreground hover:bg-foreground/5'
     : 'text-accent-foreground/70 hover:text-accent-foreground hover:bg-accent-foreground/10';
+  const audienceLinks = [
+    { to: '/', label: 'Universities', audience: 'universities' },
+    { to: '/for-enterprise', label: 'Industry', audience: 'industry' },
+    { to: '/for-agencies', label: 'Agencies', audience: 'agencies' },
+  ];
 
   return (
     <nav aria-label="Main navigation" className="relative z-20 py-3 px-4 sm:px-6 lg:px-8">
-      <div className={cn('max-w-6xl mx-auto flex items-center justify-between gap-3', floating && 'campus-floating-nav rounded-lg border border-border/60 bg-card/95 px-4 py-3 shadow-elevated-lg backdrop-blur-xl')}>
+      <div className={cn('max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3', floating && 'campus-floating-nav rounded-lg border border-border/60 bg-card/95 px-4 py-3 shadow-elevated-lg backdrop-blur-xl')}>
         <Link to="/" className="flex items-center gap-2">
           <img
             src={campusvoiceLogo}
@@ -31,16 +37,11 @@ export function LandingNav({ tone = 'dark', floating = false }: LandingNavProps)
 
         <div className={cn('flex items-center gap-1 sm:gap-3', floating && 'hidden xl:flex')}>
           <FeaturesDropdown tone={tone} />
-          <Link to="/for-enterprise" className="hidden sm:block">
-            <Button variant="ghost" size="sm" className={linkClass}>
-              For Enterprise
+          {audienceLinks.map(item => (
+            <Button asChild key={item.to} variant="ghost" size="sm" className={cn('hidden sm:inline-flex', linkClass, activeAudience === item.audience && 'bg-accent/10 text-accent hover:text-accent')}>
+              <Link to={item.to} aria-current={activeAudience === item.audience ? 'page' : undefined}>{item.label}</Link>
             </Button>
-          </Link>
-          <Link to="/for-agencies" className="hidden sm:block">
-            <Button variant="ghost" size="sm" className={linkClass}>
-              For Agencies
-            </Button>
-          </Link>
+          ))}
           <Link to="/login">
             <Button variant="ghost" size="sm" className={linkClass}>
               Sign In
@@ -74,15 +75,19 @@ export function LandingNav({ tone = 'dark', floating = false }: LandingNavProps)
                 <div className="mt-8 flex flex-col gap-2">
                   {[
                     { to: '/features', label: 'Features' },
-                    { to: '/for-enterprise', label: 'For Enterprise' },
-                    { to: '/for-agencies', label: 'For Agencies' },
+                    ...audienceLinks,
                     { to: '/login', label: 'Sign In' },
                     { to: '/login?signup=1', label: 'Create Account' },
                     { to: '/try-copywriter', label: 'Try It Free' },
-                  ].map(item => <SheetClose asChild key={item.to}><Button asChild variant="ghost" className="justify-start"><Link to={item.to}>{item.label}</Link></Button></SheetClose>)}
+                  ].map(item => <SheetClose asChild key={item.to}><Button asChild variant="ghost" className={cn('justify-start', audienceLinks.some(a => a.to === item.to && a.audience === activeAudience) && 'bg-accent/10 text-accent')}><Link to={item.to} aria-current={audienceLinks.some(a => a.to === item.to && a.audience === activeAudience) ? 'page' : undefined}>{item.label}</Link></Button></SheetClose>)}
                 </div>
               </SheetContent>
             </Sheet>
+          </div>
+        )}
+        {floating && (
+          <div className="flex w-full justify-center gap-1 border-t border-border/60 pt-2 xl:hidden">
+            {audienceLinks.map(item => <Button asChild key={item.to} variant="ghost" size="sm" className={cn('h-8 px-3 text-xs', activeAudience === item.audience ? 'bg-accent/10 font-semibold text-accent hover:text-accent' : 'text-muted-foreground')}><Link to={item.to} aria-current={activeAudience === item.audience ? 'page' : undefined}>{item.label}</Link></Button>)}
           </div>
         )}
       </div>
