@@ -10,17 +10,17 @@ const values = [
   {
     icon: BookOpen,
     title: 'Research-Grounded',
-    description: 'Every evaluation and recommendation is rooted in peer-reviewed persuasion and communication science — not marketing hunches.',
+    description: 'Communication research informs the work. Your institutional knowledge and professional judgment give it meaning.',
   },
   {
     icon: Heart,
     title: 'Human-First AI',
-    description: 'AI amplifies your voice — it never replaces it. CampusVoice keeps humans in control of the message and the mission.',
+    description: 'Your people are not the problem to solve. AI should support their thinking, protect their voice, and leave them in control.',
   },
   {
     icon: GraduationCap,
     title: 'Built for Higher Ed',
-    description: 'Not adapted from corporate software. Purpose-built for the unique audiences, rhythms, and stakes of colleges and universities.',
+    description: 'Built with an understanding of campus life: many audiences, shared brand responsibilities, and messages that carry real stakes.',
   },
   {
     icon: Shield,
@@ -64,21 +64,29 @@ export default function AboutPage() {
 
         {/* ── Emotional Opening ── */}
         <section className="mb-16">
-          <Badge variant="secondary" className="mb-4 text-xs font-medium">Why CampusVoice Exists</Badge>
+          <Badge variant="secondary" className="mb-4 text-xs font-medium">A Note from the Founder</Badge>
           <h1 className="text-3xl sm:text-4xl font-serif font-bold tracking-tight text-foreground leading-tight mb-6">
-            Every message a university sends has the power to change a student's trajectory.
+            CampusVoice
           </h1>
           <div className="space-y-4 text-foreground/85 text-[15px] leading-relaxed max-w-2xl">
             <p>
-              A single email can be the difference between a prospective student choosing your institution or scrolling past it. A well-timed text can pull an at-risk student back from the edge of dropping out. A donor letter can reignite someone's connection to their alma mater — or end up in the recycling bin.
+              I built CampusVoice for the people doing the work I know so well: drafting the next email, working through brand approvals, and helping a campus move forward one message at a time.
             </p>
             <p>
-              Yet the people writing these messages — enrollment marketers, advancement officers, student success teams — are stretched impossibly thin. They're asked to do more with less, move faster, and somehow maintain a consistent brand voice across dozens of channels and audiences.
+              After over 20 years working in higher education, I know this work is about more than producing content. It is about understanding people, earning trust, and making sure the institution’s voice still feels like its own—even when many teams are speaking.
             </p>
             <p>
-              <strong>CampusVoice.AI was built because words matter — especially in higher education.</strong> It was built by someone who spent years studying <em>why</em> certain messages persuade and others fall flat, and who believed that science shouldn't stay locked in dissertations — it should be in the hands of the people doing the work every day.
+              <strong>I believe thoughtfully applied AI can help us scale that care—not lose it.</strong> My doctoral work and experience in campus communications led me here: to build a place where brand-informed strategy, research, and human judgment can work together.
             </p>
           </div>
+          <blockquote className="mt-7 max-w-2xl border-l-2 border-accent pl-5">
+            <p className="text-lg font-medium leading-relaxed text-foreground">“I didn’t build this to replace the people behind campus communications. I built it because I believe in them—and in what they can do with the right support.”</p>
+            <footer className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              <span className="block font-semibold text-foreground">Tyler Gayheart, PhD</span>
+              <span className="block">Founder, CampusVoice</span>
+              <a href="mailto:Tyler@campusvoice.ai" className="block text-accent hover:underline">Tyler@campusvoice.ai</a>
+            </footer>
+          </blockquote>
         </section>
 
         {/* ── Mission & Vision ── */}
@@ -89,7 +97,7 @@ export default function AboutPage() {
               <h2 className="text-lg font-semibold text-foreground">Our Mission</h2>
             </div>
             <p className="text-foreground/80 text-[15px] leading-relaxed">
-              To give every higher education communicator access to research-grounded messaging intelligence — so the words they send are as intentional, persuasive, and on-brand as the institutions they represent.
+              To help elevate and scale strategic, branded communications across complex universities and organizations—with the people doing the work at the center.
             </p>
           </div>
           <div className="rounded-xl border bg-card p-6 sm:p-8 shadow-sm">
@@ -98,7 +106,7 @@ export default function AboutPage() {
               <h2 className="text-lg font-semibold text-foreground">Our Vision</h2>
             </div>
             <p className="text-foreground/80 text-[15px] leading-relaxed">
-              A future where no university message goes out without being evaluated for clarity, brand alignment, and persuasive impact — and where AI serves as a tireless co-writer that respects every institution's unique voice.
+              Teams with more room to think, stronger shared brand foundations, and the confidence to use AI thoughtfully—without giving up the judgment that makes their communications matter.
             </p>
           </div>
         </section>
@@ -129,13 +137,13 @@ export default function AboutPage() {
             {/* Photo */}
             <div className="shrink-0">
               <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border-2 border-primary/10 overflow-hidden shadow-md">
-                <img src={tylerHeadshot} alt="Dr. Tyler Gayheart" className="w-full h-full object-cover" />
+                <img src={tylerHeadshot} alt="Tyler Gayheart, PhD" className="w-full h-full object-cover" />
               </div>
             </div>
 
             <div className="space-y-1.5">
               <Badge variant="secondary" className="text-xs font-medium">Founder & Creator</Badge>
-              <h3 className="text-2xl font-serif font-bold text-foreground">Dr. Tyler Gayheart</h3>
+              <h3 className="text-2xl font-serif font-bold text-foreground">Tyler Gayheart, PhD</h3>
               <p className="text-muted-foreground text-sm">
                 Ph.D. in Communication
               </p>
@@ -153,7 +161,7 @@ export default function AboutPage() {
           </div>
 
           <p className="text-foreground/85 text-[15px] leading-relaxed max-w-xl mb-8">
-            Tyler spent over 20 years working in higher education, across administration, enrollment marketing, and digital transformation — watching brilliant communicators struggle with tools that were never designed for their world. His doctoral research at the University of Kentucky's College of Communication &amp; Information gave him the framework to do something about it.
+            My career has included over 20 years working in higher education, with nearly 20 years managing teams, brand work, governance, and communications across a large university. I’ve been on the other side of the draft and the approval. CampusVoice grew out of that experience, and out of my doctoral work at the University of Kentucky’s College of Communication &amp; Information.
           </p>
 
           {/* Dissertation */}
@@ -181,7 +189,7 @@ export default function AboutPage() {
               Tyler's research investigated how Cialdini's persuasion principles — specifically <em>authority</em> and <em>consensus</em> — along with Kaptein's susceptibility-to-persuasion construct, can improve student academic behaviors. Using a 2×2×2 factorial design with 622 undergraduates, the study revealed significant main effects that proved <strong>how</strong> a message is framed matters just as much as <strong>what</strong> it says.
             </p>
             <p className="text-foreground/80 text-[15px] leading-relaxed">
-              This research is the scientific foundation of CampusVoice.AI — the conviction that evidence-based persuasion can meaningfully improve outcomes across every type of higher education communication.
+              That work shaped how I think about CampusVoice: the audience, the framing, and the purpose of a message deserve as much care as the words themselves. Research informs the platform; your team brings the context and judgment. The study is not a claim about CampusVoice’s product results.
             </p>
           </div>
 
@@ -201,15 +209,15 @@ export default function AboutPage() {
 
         {/* ── CTA ── */}
         <section className="rounded-xl border bg-primary/5 p-6 sm:p-8 text-center space-y-3">
-          <h2 className="text-lg font-semibold text-foreground">Interested in CampusVoice.AI?</h2>
+          <h2 className="text-lg font-semibold text-foreground">Bring the work you care about.</h2>
           <p className="text-muted-foreground text-sm max-w-md mx-auto">
-            See how research-grounded messaging intelligence can transform your institution's communication strategy.
+            Explore at your own pace. If you have questions about your team, your brand, or where AI fits, reach out to me directly. I’d welcome the conversation.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Link to="/login?signup=1">
               <Button size="sm" className="rounded-full px-6">Create Your Account</Button>
             </Link>
-            <a href="mailto:sales@campusvoice.ai">
+            <a href="mailto:Tyler@campusvoice.ai">
               <Button variant="outline" size="sm" className="rounded-full px-6">Contact Tyler</Button>
             </a>
           </div>
