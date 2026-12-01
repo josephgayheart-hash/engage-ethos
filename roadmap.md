@@ -1,5 +1,8 @@
 # Roadmap
 
+## Campus image homepage
+- [x] Add a lemlist-inspired floating menu and cinematic campus communications image; verified desktop/tablet/phone rendering, mobile menu, and signup link.
+
 ## Outreach-aligned homepage
 - [x] Align the homepage with campus communications leaders, founder story, and self-service signup; verify desktop and mobile.
 

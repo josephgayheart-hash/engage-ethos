@@ -576,6 +576,43 @@
   }
 }
 
+/* Public campus scene: scoped colors preserve the signed-in workspace theme. */
+.campus-hero {
+  --hero-ground: oklch(0.965 0.008 215);
+  --hero-ink: oklch(0.24 0.012 230);
+  --hero-ribbon: oklch(0.25 0.012 230);
+  --hero-ribbon-ink: oklch(0.98 0.005 215);
+  --hero-surface: oklch(0.985 0.004 215);
+  --foreground: 205 12% 16%;
+  --muted-foreground: 205 8% 34%;
+  --card: 200 20% 99%;
+  --border: 205 12% 82%;
+  height: clamp(520px, calc(100svh - 48px), 760px);
+  display: flex;
+  flex-direction: column;
+  background: var(--hero-ground);
+  color: var(--hero-ink);
+}
+.campus-hero-image { object-position: center 43%; }
+.campus-hero-shade {
+  background: linear-gradient(to bottom, transparent 35%, color-mix(in oklab, var(--hero-ground) 35%, transparent) 54%, var(--hero-ground) 80%);
+}
+.campus-hero-ribbon { background: var(--hero-ribbon); color: var(--hero-ribbon-ink); }
+.campus-floating-nav { background: var(--hero-surface); }
+.campus-hero-copy { margin-top: auto; }
+@media (max-width: 1023px) {
+  .campus-hero { height: clamp(540px, calc(100svh - 32px), 720px); }
+  .campus-hero-image { height: 76%; object-position: center 42%; }
+  .campus-hero-shade { background: linear-gradient(to bottom, transparent 29%, color-mix(in oklab, var(--hero-ground) 60%, transparent) 45%, var(--hero-ground) 62%); }
+  .campus-hero-copy { max-width: 720px; }
+}
+@media (max-width: 439px) {
+  .campus-hero { height: auto; min-height: 600px; }
+  .campus-hero-image { height: 340px; }
+  .campus-hero-copy { padding-top: 205px; }
+  .campus-hero-shade { background: linear-gradient(to bottom, transparent 25%, var(--hero-ground) 56%); }
+}
+
 /* Workflow timing is driven by this animation, keeping the highlight and progress in sync. */
 .workflow-step {
   transition: border-color 450ms ease, box-shadow 450ms ease;

@@ -27,11 +27,11 @@ import HowItWorksSection from '@/components/landing/HowItWorksSection';
 
 import PricingSignalSection from '@/components/landing/PricingSignalSection';
 import AICredibilitySection from '@/components/landing/AICredibilitySection';
-import { LandingNav } from '@/components/landing/LandingNav';
 import { LandingFooter } from '@/components/landing/LandingFooter';
 import { SEOHead, getOrganizationSchema, getSoftwareApplicationSchema } from '@/components/SEOHead';
 import { StickyCtaBar } from '@/components/landing/StickyCtaBar';
 import { SocialProofStrip } from '@/components/landing/SocialProofStrip';
+import { CampusHero } from '@/components/landing/CampusHero';
 import { HeroProductProof } from '@/components/landing/HeroProductProof';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { cn } from '@/lib/utils';
@@ -164,134 +164,7 @@ export default function LandingPage() {
         jsonLd={landingPageSchemas}
       />
 
-      {/* Hero Section — Warm stone ground, arctic signal */}
-      <header
-        className="relative overflow-hidden border-b border-border"
-        style={{ background: 'linear-gradient(170deg, hsl(50 32% 97%) 0%, hsl(51 22% 94%) 60%, hsl(50 30% 96%) 100%)' }}
-      >
-        {/* Navigation */}
-        <LandingNav tone="light" />
-
-        {/* Precision grid */}
-        <div
-          className="absolute inset-0 opacity-[0.5] pointer-events-none"
-          style={{
-            backgroundImage:
-              'linear-gradient(to right, hsl(60 4% 10% / 0.06) 1px, transparent 1px), linear-gradient(to bottom, hsl(60 4% 10% / 0.06) 1px, transparent 1px)',
-            backgroundSize: '72px 72px',
-            maskImage: 'radial-gradient(ellipse 80% 60% at 50% 0%, black, transparent 75%)',
-          }}
-        />
-        {/* Single cold signal wash */}
-        <div
-          className="hidden sm:block absolute -top-24 right-[6%] w-[28rem] h-[28rem] rounded-full blur-[110px] pointer-events-none"
-          style={{ background: 'hsl(216 100% 50% / 0.09)' }}
-        />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-14 lg:py-16">
-          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-16 items-center">
-            {/* Left: copy */}
-            <div className="space-y-6">
-              <div className="animate-fade-in">
-                <span className="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-normal text-muted-foreground">
-                  <Sparkles className="w-3 h-3 text-accent" />
-                  Built for campus communications teams
-                </span>
-              </div>
-
-              <h1
-                className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] tracking-normal leading-[1.1] animate-fade-in"
-                style={{ animationDelay: '0.1s' }}
-              >
-                <span className="text-foreground">Brand-informed AI for</span>{' '}
-                <span className="text-accent">campus communications.</span>
-              </h1>
-
-              <p
-                className="text-base sm:text-lg text-muted-foreground max-w-xl leading-relaxed animate-fade-in"
-                style={{ animationDelay: '0.2s' }}
-              >
-                You’re balancing the next email, brand approvals, and the bigger campus story. CampusVoice grounds AI in your institution’s voice, facts, and strategy—so your team can focus on the work that moves campus forward.
-              </p>
-
-              <div
-                className="flex flex-col sm:flex-row gap-3 pt-1 animate-fade-in"
-                style={{ animationDelay: '0.3s' }}
-              >
-                <div className="flex flex-col">
-                  <Button
-                    asChild
-                    size="lg"
-                    className="h-12 px-7 rounded-lg bg-accent text-accent-foreground font-semibold border-0 shadow-elevated hover:bg-accent/90 transition-colors"
-                  >
-                    <Link to="/login?signup=1">
-                      Create Your Account
-                      <ArrowRight className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
-                  <span className="text-muted-foreground text-[10px] mt-1.5 font-medium tracking-wide">Self-service · No demo needed</span>
-                </div>
-                <div className="flex flex-col">
-                  <Button
-                    asChild
-                    variant="ghost"
-                    size="lg"
-                    className="h-12 px-7 rounded-lg border border-border bg-card text-foreground hover:bg-muted hover:text-foreground"
-                  >
-                    <Link to="/try-copywriter">Try It Free</Link>
-                  </Button>
-                  <span className="text-muted-foreground text-[10px] mt-1.5 font-medium tracking-wide">
-                    Try a draft · No signup
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-2 pt-2 animate-fade-in" style={{ animationDelay: '0.4s' }}>
-                <p className="text-muted-foreground text-sm">
-                  For community colleges, private colleges, and public universities.
-                </p>
-                <Link to="/login" className="text-muted-foreground text-xs hover:text-foreground transition-colors underline decoration-border underline-offset-4">
-                  Already have an account? Sign in
-                </Link>
-              </div>
-            </div>
-
-            {/* Right: layered signal panel */}
-            <div className="relative animate-fade-in" style={{ animationDelay: '0.25s' }}>
-              <div className="absolute inset-x-4 -bottom-3 h-full rounded-xl border border-border bg-muted/60" />
-              <div className="relative rounded-xl border border-border bg-card shadow-[var(--shadow-lg)] overflow-hidden">
-                <div className="flex items-center justify-between border-b border-border px-4 py-3">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                    Your campus context
-                  </span>
-                  <span className="flex items-center gap-1.5 text-[11px] font-medium text-muted-foreground">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[hsl(216_100%_50%)]" />
-                    Connected
-                  </span>
-                </div>
-                <div className="divide-y divide-border">
-                  {[
-                    { label: 'Brand foundation', value: 'Voice & positioning' },
-                    { label: 'Institutional context', value: 'Facts & stories' },
-                    { label: 'Audience', value: 'Students · Alumni · Staff' },
-                    { label: 'Team workflow', value: 'Draft · Review · Share' },
-                  ].map((row) => (
-                    <div key={row.label} className="flex items-center justify-between gap-3 px-4 py-3.5">
-                      <span className="text-sm text-muted-foreground">{row.label}</span>
-                      <span className="text-right text-xs sm:text-sm font-semibold text-foreground">{row.value}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="border-t border-border bg-muted/50 px-4 py-3">
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    Your team brings the judgment. CampusVoice brings your brand and strategy into the draft.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+      <CampusHero />
 
       <AICredibilitySection />
 
